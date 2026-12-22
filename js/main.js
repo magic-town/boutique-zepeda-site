@@ -188,7 +188,7 @@
       return node;
     }
 
-    function card(item, base) {
+    function card(item, base, headingTag) {
       var li = el("li", "catalog-card reveal");
 
       var cover = el("div", "catalog-card__cover");
@@ -200,15 +200,14 @@
       cover.appendChild(img);
 
       var body = el("div", "catalog-card__body");
-      body.appendChild(el("h3", "catalog-card__title", item.categoria));
-      body.appendChild(el("p", "catalog-card__season", item.temporada));
+      body.appendChild(el(headingTag, "catalog-card__title", item.categoria));
 
       var button;
       if (base && item.pdf) {
         button = el("a", "btn catalog-card__btn", "Descargar PDF");
         button.href = base + item.pdf;
         button.setAttribute("download", "");
-        button.setAttribute("aria-label", "Descargar catálogo " + item.categoria + " de " + item.proveedor + " (PDF)");
+        button.setAttribute("aria-label", "Descargar catálogo " + item.categoria + " de " + item.proveedor + (item.temporada ? ", " + item.temporada : "") + " (PDF)");
       } else {
         button = el("span", "btn catalog-card__btn is-disabled", "Próximamente");
         button.setAttribute("aria-disabled", "true");
@@ -241,12 +240,26 @@
         var base = data.descargas || "";
         var items = data.catalogos || [];
         groups.forEach(function (group) {
-          var grid = group.querySelector(".catalog-grid");
           var mine = items.filter(function (item) { return item.proveedor === group.dataset.proveedor; });
+          // Orden declarado en el HTML; una temporada no declarada va al final
+          var seasons = (group.dataset.temporadas || "").split("|").filter(Boolean);
           mine.forEach(function (item) {
-            var node = card(item, base);
-            grid.appendChild(node);
-            observeReveal(node);
+            var season = item.temporada || "";
+            if (seasons.indexOf(season) === -1) seasons.push(season);
+          });
+          seasons.forEach(function (season) {
+            var inSeason = mine.filter(function (item) { return (item.temporada || "") === season; });
+            if (!inSeason.length) return;
+            var block = el("div", "catalog-subgroup");
+            if (season) block.appendChild(el("h3", "catalog-subgroup__title", season));
+            var grid = el("ul", "catalog-grid");
+            block.appendChild(grid);
+            group.appendChild(block);
+            inSeason.forEach(function (item) {
+              var node = card(item, base, season ? "h4" : "h3");
+              grid.appendChild(node);
+              observeReveal(node);
+            });
           });
           group.hidden = mine.length === 0;
           var shortcut = document.querySelector('.catalogs-nav a[href="#' + group.id + '"]');

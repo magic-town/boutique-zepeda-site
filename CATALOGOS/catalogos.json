@@ -18,72 +18,247 @@
     {
       "proveedor": "Price Shoes",
       "categoria": "Importados Fall",
-      "temporada": "Otoño-Invierno 2026",
+      "temporada": "Importados",
       "portada": "/CATALOGOS/PORTADAS/Price_Shoes/fall.webp",
       "pdf": "oi-2026/price-shoes-importados-fall.pdf"
     },
     {
       "proveedor": "Price Shoes",
       "categoria": "Urbano",
-      "temporada": "Otoño-Invierno 2026",
+      "temporada": "Otoño-Invierno 26-27",
       "portada": "/CATALOGOS/PORTADAS/Price_Shoes/urbano.webp",
       "pdf": "oi-2026/price-shoes-urbano.pdf"
     },
     {
       "proveedor": "Pakar",
       "categoria": "Bota",
-      "temporada": "Otoño-Invierno 2026",
+      "temporada": "2026-2027",
       "portada": "/CATALOGOS/PORTADAS/Pakar/bota.webp",
       "pdf": "oi-2026/pakar-bota.pdf"
     },
     {
       "proveedor": "Pakar",
       "categoria": "Casual",
-      "temporada": "Otoño-Invierno 2026",
+      "temporada": "Otoño-Invierno 26-27",
       "portada": "/CATALOGOS/PORTADAS/Pakar/casual.webp",
       "pdf": "oi-2026/pakar-casual.pdf"
     },
     {
       "proveedor": "Pakar",
       "categoria": "Men Tomo 2",
-      "temporada": "Otoño-Invierno 2026",
+      "temporada": "Premium",
       "portada": "/CATALOGOS/PORTADAS/Pakar/men2.webp",
       "pdf": "oi-2026/pakar-men-tomo-2.pdf"
     },
     {
       "proveedor": "Pakar",
       "categoria": "Women",
-      "temporada": "Otoño-Invierno 2026",
+      "temporada": "Premium",
       "portada": "/CATALOGOS/PORTADAS/Pakar/women.webp",
       "pdf": "oi-2026/pakar-women.pdf"
     },
     {
       "proveedor": "Cklass",
       "categoria": "Glamour",
-      "temporada": "Otoño-Invierno 2026",
+      "temporada": "",
       "portada": "/CATALOGOS/PORTADAS/Cklass/glamour.webp",
       "pdf": ""
     },
     {
       "proveedor": "Price Shoes",
       "categoria": "Abrigador",
-      "temporada": "2026-2027",
+      "temporada": "Otoño-Invierno 26-27",
       "portada": "/CATALOGOS/PORTADAS/Price_Shoes/abrigador.webp",
       "pdf": "2026-2027/price-shoes-abrigador.pdf"
     },
     {
       "proveedor": "Price Shoes",
       "categoria": "Love to Lounge",
-      "temporada": "Otoño-Invierno 2026",
+      "temporada": "Otoño-Invierno 26-27",
       "portada": "/CATALOGOS/PORTADAS/Price_Shoes/love-to-lounge.webp",
       "pdf": "oi-2026/price-shoes-love-to-lounge.pdf"
     },
     {
       "proveedor": "Price Shoes",
       "categoria": "Licencias",
-      "temporada": "Otoño-Invierno 2026",
+      "temporada": "Otoño-Invierno 26-27",
       "portada": "/CATALOGOS/PORTADAS/Price_Shoes/licencias.webp",
       "pdf": "oi-2026/price-shoes-licencias.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Botas de Lluvia",
+      "temporada": "2026-2027",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/botas-de-lluvia.webp",
+      "pdf": "2026-2027/price-shoes-botas-de-lluvia.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Escolar",
+      "temporada": "2026-2027",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/escolar.webp",
+      "pdf": "2026-2027/price-shoes-escolar.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Kids Todo en 1",
+      "temporada": "2026-2027",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/kids-todo-en-1.webp",
+      "pdf": "2026-2027/price-shoes-kids-todo-en-1.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Mochilas",
+      "temporada": "2026-2027",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/mochilas.webp",
+      "pdf": "2026-2027/price-shoes-mochilas.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Accesorios",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/accesorios.webp",
+      "pdf": "oi-2026/price-shoes-accesorios.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Básicos",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/basicos.webp",
+      "pdf": "oi-2026/price-shoes-basicos.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Casual y Vestir",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/casual-y-vestir.webp",
+      "pdf": "oi-2026/price-shoes-casual-y-vestir.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Ella",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/ella.webp",
+      "pdf": "oi-2026/price-shoes-ella.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Exclusivos",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/exclusivos.webp",
+      "pdf": "oi-2026/price-shoes-exclusivos.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Home",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/home.webp",
+      "pdf": "oi-2026/price-shoes-home.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Jeans",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/jeans.webp",
+      "pdf": "oi-2026/price-shoes-jeans.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Kids Ropa",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/kids-ropa.webp",
+      "pdf": "oi-2026/price-shoes-kids-ropa.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Kids Todo en 1",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/kids-todo-en-1-otono-invierno-26-27.webp",
+      "pdf": "oi-2026/price-shoes-kids-todo-en-1.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Man",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/man.webp",
+      "pdf": "oi-2026/price-shoes-man.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Pijamas",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/pijamas.webp",
+      "pdf": "oi-2026/price-shoes-pijamas.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Vestir Ropa",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/vestir-ropa.webp",
+      "pdf": "oi-2026/price-shoes-vestir-ropa.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Importados Winter",
+      "temporada": "Importados",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/importados-winter.webp",
+      "pdf": "oi-2026/price-shoes-importados-winter.pdf"
+    },
+    {
+      "proveedor": "Pakar",
+      "categoria": "Hombre",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Pakar/hombre.webp",
+      "pdf": "oi-2026/pakar-hombre.pdf"
+    },
+    {
+      "proveedor": "Pakar",
+      "categoria": "Junior",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Pakar/junior.webp",
+      "pdf": "oi-2026/pakar-junior.pdf"
+    },
+    {
+      "proveedor": "Pakar",
+      "categoria": "Mujer",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Pakar/mujer.webp",
+      "pdf": "oi-2026/pakar-mujer.pdf"
+    },
+    {
+      "proveedor": "Pakar",
+      "categoria": "Niña",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Pakar/nina.webp",
+      "pdf": "oi-2026/pakar-nina.pdf"
+    },
+    {
+      "proveedor": "Pakar",
+      "categoria": "Niño",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Pakar/nino.webp",
+      "pdf": "oi-2026/pakar-nino.pdf"
+    },
+    {
+      "proveedor": "Pakar",
+      "categoria": "Ropa",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Pakar/ropa.webp",
+      "pdf": "oi-2026/pakar-ropa.pdf"
+    },
+    {
+      "proveedor": "Pakar",
+      "categoria": "Kids",
+      "temporada": "Premium",
+      "portada": "/CATALOGOS/PORTADAS/Pakar/kids.webp",
+      "pdf": "oi-2026/pakar-kids.pdf"
+    },
+    {
+      "proveedor": "Pakar",
+      "categoria": "Men Tomo 1",
+      "temporada": "Premium",
+      "portada": "/CATALOGOS/PORTADAS/Pakar/men-tomo-1.webp",
+      "pdf": "oi-2026/pakar-men-tomo-1.pdf"
     }
   ]
 }

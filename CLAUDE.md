@@ -33,7 +33,7 @@ node scripts/check.mjs --reduced     # las mismas pruebas con prefers-reduced-mo
 - `css/styles.css` y `js/main.js` son compartidos por todas las páginas. Los tokens están en `:root` y deben coincidir con `DESIGN.md`.
 - No hay sistema de plantillas: el `<head>`, el encabezado, el menú y el bloque de redes de `index.html` se **copian** en cada página nueva. Un cambio en esos bloques se replica en todos los `.html`. La imagen de encabezado de cada página va en la variable `--header-bg` del atributo `style` de `<header>`.
 - `js/main.js` marca el enlace activo comparando `location.pathname` normalizado con el `href` del menú. Por eso los enlaces usan rutas limpias (`/catalogos`, `/acerca`, `/servicios`, `/contacto`) y los archivos deben llamarse `catalogos.html`, `acerca.html`, `servicios.html` y `contacto.html`.
-- Las tarjetas de Catálogos se generan desde `CATALOGOS/catalogos.json` con `renderCatalogs()` en `main.js`: el enlace de descarga es `descargas + pdf`, y sin ambos el botón queda en "Próximamente". El JSON lo actualiza `fase_3/publicar.py` del repositorio `books-label`; `pdf` incluye la etiqueta del release (`oi-2026/pakar-bota.pdf`).
+- Las tarjetas de Catálogos se generan desde `CATALOGOS/catalogos.json` con `renderCatalogs()` en `main.js`: el enlace de descarga es `descargas + pdf`, y sin ambos el botón queda en "Próximamente". `temporada` es la subcategoría: se agrupan en el orden de `data-temporadas` de cada sección de `catalogos.html` (las no declaradas van al final; vacía = sin subtítulo). El JSON lo actualiza `fase_3/publicar.py` del repositorio `books-label`; `pdf` incluye la etiqueta del release (`oi-2026/pakar-bota.pdf`).
 - El formulario de Contacto se envía con `setupContactForm()` a FormSubmit (`action` y `data-ajax` en `contacto.html`). Es **provisional**: falta formalizar un endpoint seguro (ver `docs/ESTADO.md`).
 - La clase `js` se agrega a `<html>` con un script en línea en el `<head>`; las animaciones `.reveal` solo ocultan el contenido si esa clase existe.
 - Toda animación debe respetar `prefers-reduced-motion`: lo cubren el bloque al final de `styles.css` y `applyVideoMotion` y `startTypewriter` en `main.js`.
@@ -49,7 +49,7 @@ Las carpetas de recursos corresponden a cada página:
 | `HOME/1_SECCION/` | HOME | `encabezado.webp` (fondo del header), `logo_ocean.webp` (logo, a la izquierda), `hero.mp4` (hero en loop) y `hero-poster.webp` (su primer fotograma) |
 | `HOME/2_SECCION/` | HOME | `portada.mp4` y `portada-poster.webp`: video en loop del recuadro izquierdo (más ancho) junto al título "Boutique Zepeda / Angangueo, Michoacán" |
 | `HOME/3_SECCION/` | HOME | Logos de marcas para la marquesina (de derecha a izquierda) |
-| `CATALOGOS/` | Catálogos | `encabezado.webp`, `catalogos.json` (lista de catálogos) y `PORTADAS/<Proveedor>/*.webp`, agrupadas por proveedor: Price Shoes, Pakar, Cklass |
+| `CATALOGOS/` | Catálogos | `encabezado.webp`, `catalogos.json` (lista de catálogos) y `PORTADAS/<Proveedor>/*.webp`, agrupadas por proveedor: Price Shoes, Pakar, Cklass. Logos de proveedor en `public/` (esta sí puede llamarse así: la restricción de Vercel es solo para la raíz) |
 | `ABOUT_US/` | Acerca de nosotros | `encabezado.webp`, `tio.webp`, `simon.webp` y `palacio.webp` (galería de Angangueo), `cine_palacio.webp` (sección "Familia Zepeda - Cine Palacio y Centro Social") |
 | `SERVICES/` | Servicios | `encabezado.webp` |
 

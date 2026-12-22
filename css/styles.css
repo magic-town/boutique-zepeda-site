@@ -581,6 +581,32 @@ a { color: inherit; }
   background: linear-gradient(90deg, var(--gold), transparent);
 }
 
+/* Logo del proveedor: los archivos son cuadrados con margen transparente */
+.catalog-group__logo {
+  flex: none;
+  width: clamp(150px, 16vw, 200px);
+  height: auto;
+  margin: -.5rem -.75rem -.75rem;
+}
+
+/* Este logo es ovalado: se recorta el margen de arriba y abajo */
+.catalog-group__logo--price-shoes {
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.catalog-subgroup + .catalog-subgroup { margin-top: clamp(2.25rem, 5vw, 3.25rem); }
+
+.catalog-subgroup__title {
+  margin: 0 0 1.1rem;
+  color: var(--teal-700);
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.6vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -626,21 +652,12 @@ a { color: inherit; }
 }
 
 .catalog-card__title {
-  margin: 0;
+  margin: 0 0 .5rem;
   color: var(--teal-900);
   font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 600;
   line-height: 1.2;
-}
-
-.catalog-card__season {
-  margin: 0 0 .6rem;
-  color: var(--teal-400);
-  font-size: .7rem;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
 }
 
 .btn {
@@ -689,7 +706,6 @@ a { color: inherit; }
   .catalog-card__cover { padding: .5rem; }
   .catalog-card__body { padding: .8rem .6rem 1rem; }
   .catalog-card__title { font-size: 1.15rem; }
-  .catalog-card__season { font-size: .6rem; letter-spacing: .06em; }
   .btn { padding: .55rem .9rem; font-size: .66rem; letter-spacing: .1em; }
 }
 

@@ -1,6 +1,6 @@
 # Estado del proyecto y próximos pasos
 
-_Última actualización: 2026-12-18_
+_Última actualización: 2026-12-22_
 
 ## Hecho
 
@@ -14,13 +14,16 @@ _Última actualización: 2026-12-18_
 - Posters `.webp` de los dos videos (primer fotograma).
 - Miniatura para compartir (Open Graph y Twitter Card) en `index.html`: `HOME/miniatura.jpg` (890×490; el original está en `HOME/miniatura.webp`), con URLs absolutas a `https://boutique-zepeda.vercel.app/`.
 
-### Catálogos (`catalogos.html`): 8 de 9 con descarga
+### Catálogos (`catalogos.html`): 36 de 37 con descarga
 
 - Encabezado con `CATALOGOS/encabezado.webp`, sin footer. Introducción con accesos rápidos a cada proveedor.
-- Tres grupos (Price Shoes, Pakar, Cklass) con 9 tarjetas: portada, categoría, temporada y botón de descarga.
-- Las tarjetas salen de **`CATALOGOS/catalogos.json`** (`proveedor`, `categoria`, `temporada`, `portada`, `pdf`), y `renderCatalogs()` en `js/main.js` las arma. Cada tarjeta va al grupo cuyo `data-proveedor` coincide; si un grupo queda vacío, se oculta.
-- Descarga: el enlace es `descargas + pdf`. Mientras alguno de los dos esté vacío, el botón dice "Próximamente". Tienen PDF las 8 tarjetas de Price Shoes y Pakar; Cklass Glamour todavía no.
+- Tres grupos con el logo del proveedor (`CATALOGOS/public/`) y 37 tarjetas: portada, categoría y botón de descarga.
+- Subcategorías por temporada. Price Shoes: 2026-2027, Otoño-Invierno 26-27, Importados. Pakar: Otoño-Invierno 26-27, Premium, 2026-2027. Cklass Glamour va sin subcategoría.
+- El orden está en `data-temporadas` de cada sección de `catalogos.html`. Una temporada nueva aparece al final hasta que se agregue ahí.
+- Las tarjetas salen de **`CATALOGOS/catalogos.json`** (`proveedor`, `categoria`, `temporada`, `portada`, `pdf`), y `renderCatalogs()` en `js/main.js` las arma. Cada tarjeta va al grupo cuyo `data-proveedor` coincide; dentro, `temporada` es su subcategoría. Los grupos y subcategorías vacíos no se muestran.
+- Descarga: el enlace es `descargas + pdf`. Mientras alguno de los dos esté vacío, el botón dice "Próximamente". Tienen PDF todas las tarjetas de Price Shoes y Pakar; Cklass Glamour todavía no.
 - Publicación: `fase_3/publicar.py` del repositorio `books-label` sube el PDF final a los releases de `magic-town/bz-catalogos`, comprueba el enlace y actualiza el JSON. Si el catálogo es nuevo, también genera su portada desde la página 1. Después se hace commit y push de este repositorio.
+- Una tarjeta se identifica por proveedor + categoría + temporada: publicar "Botas" en otra temporada agrega una tarjeta y no quita la anterior. **Al cerrar una temporada hay que borrar sus tarjetas de `catalogos.json`.**
 
 ### Acerca de nosotros (`acerca.html`): MVP
 
@@ -70,7 +73,7 @@ _Última actualización: 2026-12-18_
 
 Las 5 páginas del menú ya están construidas.
 
-1. **Publicar el resto de los catálogos vigentes** con `fase_3/publicar.py` (en `books-label`), incluido Cklass Glamour cuando esté etiquetado. `gh` ya está instalado en `envy`.
+1. **Publicar Cklass Glamour** cuando esté etiquetado, y los catálogos nuevos, con `fase_3/publicar.py` (en `books-label`). `gh` ya está instalado en `envy`.
 2. **Activar FormSubmit.** Enviar un mensaje de prueba desde https://boutique-zepeda.vercel.app/contacto y abrir el enlace de activación que llega a `boutiquezepeda@gmail.com`. Hasta entonces los comentarios no llegan al correo.
 3. **Formalizar un endpoint seguro para el formulario.** Hoy nombre, correo y WhatsApp de los clientes pasan por FormSubmit, un tercero gratuito sin contrato ni garantías. Opción prevista: una función de Vercel (`api/`) con un servicio de correo, que incluya:
    - validación y límites en el servidor (los `maxlength` del navegador se pueden saltar);
@@ -89,7 +92,7 @@ Las 5 páginas del menú ya están construidas.
 
 ## Orden sugerido
 
-Activar FormSubmit (justo después del deploy) → formalizar el endpoint seguro → publicar el resto de los catálogos (en cualquier momento) → textos definitivos de Servicios → optimización de videos.
+Activar FormSubmit (justo después del deploy) → formalizar el endpoint seguro → publicar Cklass Glamour (en cualquier momento) → textos definitivos de Servicios → optimización de videos.
 
 ## Cómo retomar
 

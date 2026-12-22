@@ -20,7 +20,7 @@ Clientas y clientes de Angangueo y la región, además de visitantes que llegan 
 | Página | Ruta | Contenido |
 |---|---|---|
 | HOME | `/` | Hero en video con slogans dinámicos, video de marca con "Boutique Zepeda · Angangueo, Michoacán", bienvenida, marquesina de marcas y footer con datos de contacto |
-| Catálogos | `/catalogos` | Portadas agrupadas por proveedor; cada una lleva a la descarga del PDF completo. Sin footer |
+| Catálogos | `/catalogos` | Portadas agrupadas por proveedor y, dentro de cada uno, por temporada; cada una lleva a la descarga del PDF completo. Sin footer |
 | Acerca de nosotros | `/acerca` | Mineral de Angangueo (turismo, historia minera, biosfera de la monarca, UNESCO) y Familia Zepeda: Cine Palacio y centro social. Sin footer |
 | Servicios | `/servicios` | Línea de crédito, plan de pagos, entrega a domicilio y formas de pago (texto genérico; faltan los detalles de cada servicio). Sin footer |
 | Contacto | `/contacto` | Datos de contacto y formulario "Déjanos tus comentarios". Sin footer |

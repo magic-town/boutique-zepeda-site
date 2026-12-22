@@ -136,19 +136,34 @@ async function catalogChecks() {
   });
   check("tarjetas agrupadas por proveedor", JSON.stringify(groups) === JSON.stringify(expectedGroups), JSON.stringify(groups));
 
-  const cards = await evaluate(`[...document.querySelectorAll(".catalog-card")].map(c => ({t: c.querySelector(".catalog-card__title")?.textContent, s: c.querySelector(".catalog-card__season")?.textContent, alt: c.querySelector("img")?.alt, btn: c.querySelector(".catalog-card__btn")?.textContent, href: c.querySelector(".catalog-card__btn")?.getAttribute("href")}))`);
-  check("cada tarjeta muestra categoría, temporada y portada con alt", cards.length > 0 && cards.every((c) => c.t && c.s && c.alt?.startsWith("Catálogo ")), JSON.stringify(cards.slice(0, 2)));
-  const order = ["Price Shoes", "Pakar", "Cklass"].flatMap((p) => data.catalogos.filter((c) => c.proveedor === p));
+  // Subcategorías por temporada, en el orden acordado; Cklass no lleva
+  const seasons = {
+    "Price Shoes": ["2026-2027", "Otoño-Invierno 26-27", "Importados"],
+    "Pakar": ["Otoño-Invierno 26-27", "Premium", "2026-2027"],
+    "Cklass": [""],
+  };
+  const inSeason = (p, s) => data.catalogos.filter((c) => c.proveedor === p && c.temporada === s);
+  const expectedSubs = Object.entries(seasons).flatMap(([p, list]) => list.map((s) => [p, s, inSeason(p, s).length]).filter((x) => x[2]));
+  const subs = await evaluate(`[...document.querySelectorAll(".catalog-subgroup")].map(b => [b.closest(".catalog-group").dataset.proveedor, b.querySelector(".catalog-subgroup__title")?.textContent ?? "", b.querySelectorAll(".catalog-card").length])`);
+  check("subcategorías por temporada, en orden", JSON.stringify(subs) === JSON.stringify(expectedSubs), JSON.stringify(subs));
+
+  const cards = await evaluate(`[...document.querySelectorAll(".catalog-card")].map(c => ({t: c.querySelector(".catalog-card__title")?.textContent, alt: c.querySelector("img")?.alt, btn: c.querySelector(".catalog-card__btn")?.textContent, href: c.querySelector(".catalog-card__btn")?.getAttribute("href")}))`);
+  check("cada tarjeta muestra categoría y portada con alt", cards.length > 0 && cards.every((c) => c.t && c.alt?.startsWith("Catálogo ")), JSON.stringify(cards.slice(0, 2)));
+  const order = Object.entries(seasons).flatMap(([p, list]) => list.flatMap((s) => inSeason(p, s)));
   const buttonOk = (c, i) => (data.descargas && order[i].pdf
     ? c.btn === "Descargar PDF" && c.href === data.descargas + order[i].pdf
     : c.btn === "Próximamente" && c.href === null);
   check("botones según el JSON: con PDF descargan, sin PDF \"Próximamente\"", cards.length === order.length && cards.every(buttonOk), JSON.stringify(cards.map((c) => [c.btn, c.href])));
 
   // Recorrer la página para cargar las portadas diferidas y mostrar las tarjetas
-  for (const id of ["price-shoes", "pakar", "cklass"]) {
-    await evaluate(`document.getElementById("${id}").scrollIntoView({block: "center", behavior: "instant"})`);
-    await sleep(900);
+  const height = await evaluate(`document.documentElement.scrollHeight`);
+  for (let y = 0; y < height; y += 600) {
+    await evaluate(`window.scrollTo({top: ${y}, behavior: "instant"})`);
+    await sleep(250);
   }
+  await sleep(1200);
+  const logos = await evaluate(`[...document.querySelectorAll(".catalog-group__title img")].map(i => [i.alt, i.complete && i.naturalWidth > 0])`);
+  check("logos de proveedor cargados y con alt", JSON.stringify(logos) === JSON.stringify(Object.keys(seasons).map((p) => [p, true])), JSON.stringify(logos));
   const covers = await evaluate(`[...document.querySelectorAll(".catalog-card img")].filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.src)`);
   check("las portadas cargan", covers.length === 0, covers.join(", "));
   const hidden = await evaluate(`[...document.querySelectorAll(".catalog-card")].filter(c => getComputedStyle(c).opacity !== "1").length`);
