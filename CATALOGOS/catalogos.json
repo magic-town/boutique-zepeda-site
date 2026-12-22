@@ -70,6 +70,13 @@
       "temporada": "2026-2027",
       "portada": "/CATALOGOS/PORTADAS/Price_Shoes/abrigador.webp",
       "pdf": "2026-2027/price-shoes-abrigador.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Love to Lounge",
+      "temporada": "Otoño-Invierno 2026",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/love-to-lounge.webp",
+      "pdf": "oi-2026/price-shoes-love-to-lounge.pdf"
     }
   ]
 }
