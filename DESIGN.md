@@ -42,7 +42,7 @@ Copiar el bloque HTML de `index.html` tal cual. Están marcados con comentarios.
 
 - **Introducción**: título de página (`.page-title`, serif 600 en petróleo) con la línea dorada (`.page-title__rule`), una línea en itálica y accesos rápidos a cada proveedor (`.catalogs-nav__link`): píldoras con borde dorado que se rellenan de petróleo al pasar el cursor.
 - **Grupo por proveedor** (`.catalog-group`): el título es el logo del proveedor (`CATALOGOS/public/*.webp`, 150 a 200 px de ancho, con `alt`), seguido de una línea dorada que se desvanece hacia la derecha.
-- **Subcategoría por temporada** (`.catalog-subgroup`): subtítulo serif en petróleo y su propia grilla. Sin temporada (Cklass Glamour) no hay subtítulo y va al inicio del grupo. La grilla es `auto-fill, minmax(230px, 1fr)`: 4 columnas en escritorio y 2 fijas en 600 px o menos.
+- **Subcategoría por temporada** (`.catalog-subgroup`): subtítulo serif en petróleo y su propia grilla. Sin temporada no hay subtítulo y va al inicio del grupo. La grilla es `auto-fill, minmax(230px, 1fr)`: 4 columnas en escritorio y 2 fijas en 600 px o menos.
 - **Tarjeta de catálogo** (`.catalog-card`): fondo blanco, borde dorado tenue, radio de 18 px y `--shadow`. Portada en un recuadro 3:4 con `object-fit: contain` sobre un degradado petróleo muy claro, para no recortar portadas de proporciones distintas. Debajo, la categoría (serif) y el botón; la temporada la dice el subtítulo. Se eleva al pasar el cursor (solo con `hover`) y aparece con `.reveal`.
 - **Botón** (`.btn`): píldora dorada con texto petróleo en mayúsculas. `.is-disabled` ("Próximamente"): transparente, con borde punteado y texto atenuado.
 

@@ -136,11 +136,11 @@ async function catalogChecks() {
   });
   check("tarjetas agrupadas por proveedor", JSON.stringify(groups) === JSON.stringify(expectedGroups), JSON.stringify(groups));
 
-  // Subcategorías por temporada, en el orden acordado; Cklass Glamour no lleva y va primero
+  // Subcategorías por temporada, en el orden acordado
   const seasons = {
     "Price Shoes": ["2026-2027", "Otoño-Invierno 26-27", "Importados"],
     "Pakar": ["Otoño-Invierno 26-27", "Premium", "2026-2027"],
-    "Cklass": ["", "Otoño-Invierno 26-27", "Sportbrands"],
+    "Cklass": ["Otoño-Invierno 26-27", "Sportbrands"],
   };
   const inSeason = (p, s) => data.catalogos.filter((c) => c.proveedor === p && c.temporada === s);
   const expectedSubs = Object.entries(seasons).flatMap(([p, list]) => list.map((s) => [p, s, inSeason(p, s).length]).filter((x) => x[2]));
