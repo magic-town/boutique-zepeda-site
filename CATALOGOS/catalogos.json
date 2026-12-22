@@ -259,6 +259,97 @@
       "temporada": "Premium",
       "portada": "/CATALOGOS/PORTADAS/Pakar/men-tomo-1.webp",
       "pdf": "oi-2026/pakar-men-tomo-1.pdf"
+    },
+    {
+      "proveedor": "Cklass",
+      "categoria": "Dama",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Cklass/dama.webp",
+      "pdf": "oi-2026/cklass-dama.pdf"
+    },
+    {
+      "proveedor": "Cklass",
+      "categoria": "Caballero",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Cklass/caballero.webp",
+      "pdf": "oi-2026/cklass-caballero.pdf"
+    },
+    {
+      "proveedor": "Cklass",
+      "categoria": "Botas",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Cklass/botas.webp",
+      "pdf": "oi-2026/cklass-botas.pdf"
+    },
+    {
+      "proveedor": "Cklass",
+      "categoria": "Confort",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Cklass/confort.webp",
+      "pdf": "oi-2026/cklass-confort.pdf"
+    },
+    {
+      "proveedor": "Cklass",
+      "categoria": "Urban",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Cklass/urban.webp",
+      "pdf": "oi-2026/cklass-urban.pdf"
+    },
+    {
+      "proveedor": "Cklass",
+      "categoria": "Six y Dúo Pack",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Cklass/six-y-duo-pack.webp",
+      "pdf": "oi-2026/cklass-six-y-duo-pack.pdf"
+    },
+    {
+      "proveedor": "Cklass",
+      "categoria": "Fashion Line",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Cklass/fashion-line.webp",
+      "pdf": "oi-2026/cklass-fashion-line.pdf"
+    },
+    {
+      "proveedor": "Cklass",
+      "categoria": "Lencería",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Cklass/lenceria.webp",
+      "pdf": "oi-2026/cklass-lenceria.pdf"
+    },
+    {
+      "proveedor": "Cklass",
+      "categoria": "Girls Kids",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Cklass/girls-kids.webp",
+      "pdf": "oi-2026/cklass-girls-kids.pdf"
+    },
+    {
+      "proveedor": "Cklass",
+      "categoria": "Boys Kids",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Cklass/boys-kids.webp",
+      "pdf": "oi-2026/cklass-boys-kids.pdf"
+    },
+    {
+      "proveedor": "Cklass",
+      "categoria": "Escolar",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Cklass/escolar.webp",
+      "pdf": "oi-2026/cklass-escolar.pdf"
+    },
+    {
+      "proveedor": "Cklass",
+      "categoria": "Dama y Caballero",
+      "temporada": "Sportbrands",
+      "portada": "/CATALOGOS/PORTADAS/Cklass/sportbrands-dama-y-caballero.webp",
+      "pdf": "oi-2026/cklass-dama-y-caballero.pdf"
+    },
+    {
+      "proveedor": "Cklass",
+      "categoria": "Caballero y Dama",
+      "temporada": "Sportbrands",
+      "portada": "/CATALOGOS/PORTADAS/Cklass/sportbrands-caballero-y-dama.webp",
+      "pdf": "oi-2026/cklass-caballero-y-dama.pdf"
     }
   ]
 }

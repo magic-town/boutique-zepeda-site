@@ -14,14 +14,14 @@ _Última actualización: 2026-12-22_
 - Posters `.webp` de los dos videos (primer fotograma).
 - Miniatura para compartir (Open Graph y Twitter Card) en `index.html`: `HOME/miniatura.jpg` (890×490; el original está en `HOME/miniatura.webp`), con URLs absolutas a `https://boutique-zepeda.vercel.app/`.
 
-### Catálogos (`catalogos.html`): 36 de 37 con descarga
+### Catálogos (`catalogos.html`): 49 de 50 con descarga
 
 - Encabezado con `CATALOGOS/encabezado.webp`, sin footer. Introducción con accesos rápidos a cada proveedor.
-- Tres grupos con el logo del proveedor (`CATALOGOS/public/`) y 37 tarjetas: portada, categoría y botón de descarga.
-- Subcategorías por temporada. Price Shoes: 2026-2027, Otoño-Invierno 26-27, Importados. Pakar: Otoño-Invierno 26-27, Premium, 2026-2027. Cklass Glamour va sin subcategoría.
+- Tres grupos con el logo del proveedor (`CATALOGOS/public/`) y 50 tarjetas: portada, categoría y botón de descarga.
+- Subcategorías por temporada. Price Shoes: 2026-2027, Otoño-Invierno 26-27, Importados. Pakar: Otoño-Invierno 26-27, Premium, 2026-2027. Cklass: Otoño-Invierno 26-27 (11 catálogos) y Sportbrands (2); Glamour va sin subcategoría, al inicio.
 - El orden está en `data-temporadas` de cada sección de `catalogos.html`. Una temporada nueva aparece al final hasta que se agregue ahí.
 - Las tarjetas salen de **`CATALOGOS/catalogos.json`** (`proveedor`, `categoria`, `temporada`, `portada`, `pdf`), y `renderCatalogs()` en `js/main.js` las arma. Cada tarjeta va al grupo cuyo `data-proveedor` coincide; dentro, `temporada` es su subcategoría. Los grupos y subcategorías vacíos no se muestran.
-- Descarga: el enlace es `descargas + pdf`. Mientras alguno de los dos esté vacío, el botón dice "Próximamente". Tienen PDF todas las tarjetas de Price Shoes y Pakar; Cklass Glamour todavía no.
+- Descarga: el enlace es `descargas + pdf`. Mientras alguno de los dos esté vacío, el botón dice "Próximamente". Tienen PDF todas las tarjetas menos Cklass Glamour. Los 13 PDF de Cklass publicados son los originales, sin precios de la boutique (lo autorizó el usuario el 2026-12-22).
 - Publicación: `fase_3/publicar.py` del repositorio `books-label` sube el PDF final a los releases de `magic-town/bz-catalogos`, comprueba el enlace y actualiza el JSON. Si el catálogo es nuevo, también genera su portada desde la página 1. Después se hace commit y push de este repositorio.
 - Una tarjeta se identifica por proveedor + categoría + temporada: publicar "Botas" en otra temporada agrega una tarjeta y no quita la anterior. **Al cerrar una temporada hay que borrar sus tarjetas de `catalogos.json`.**
 

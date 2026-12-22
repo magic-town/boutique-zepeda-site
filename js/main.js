@@ -245,7 +245,10 @@
           var seasons = (group.dataset.temporadas || "").split("|").filter(Boolean);
           mine.forEach(function (item) {
             var season = item.temporada || "";
-            if (seasons.indexOf(season) === -1) seasons.push(season);
+            if (seasons.indexOf(season) !== -1) return;
+            // Sin temporada no hay subtítulo: va al inicio para no confundirse con la subcategoría anterior
+            if (season) seasons.push(season);
+            else seasons.unshift(season);
           });
           seasons.forEach(function (season) {
             var inSeason = mine.filter(function (item) { return (item.temporada || "") === season; });
