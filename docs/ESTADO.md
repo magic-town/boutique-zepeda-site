@@ -39,6 +39,7 @@ _Última actualización: 2026-12-22_
 - Encabezado con degradado de la paleta, tarjetas con los datos de la tienda y formulario "Déjanos tus comentarios".
 - Límites: Nombre 38, email 60, WhatsApp 12 (opcional), Comentarios 80.
 - **Envío provisional con FormSubmit** hacia `boutiquezepeda@gmail.com`: `setupContactForm()` en `js/main.js` usa `fetch`; sin JavaScript se hace el POST normal. Solo confirma si FormSubmit responde `success: true`; si falla, conserva lo escrito y ofrece WhatsApp.
+- **FormSubmit ya está registrado y activo**: el usuario confirmó (2026-12-22) que recibió con éxito el correo que le envió.
 
 ### Despliegue
 
@@ -74,25 +75,24 @@ _Última actualización: 2026-12-22_
 Las 5 páginas del menú ya están construidas.
 
 1. **Publicar Cklass Glamour** cuando esté etiquetado, y los catálogos nuevos, con `fase_3/publicar.py` (en `books-label`). `gh` ya está instalado en `envy`.
-2. **Activar FormSubmit.** Enviar un mensaje de prueba desde https://boutique-zepeda.vercel.app/contacto y abrir el enlace de activación que llega a `boutiquezepeda@gmail.com`. Hasta entonces los comentarios no llegan al correo.
-3. **Formalizar un endpoint seguro para el formulario.** Hoy nombre, correo y WhatsApp de los clientes pasan por FormSubmit, un tercero gratuito sin contrato ni garantías. Opción prevista: una función de Vercel (`api/`) con un servicio de correo, que incluya:
+2. **Formalizar un endpoint seguro para el formulario.** Hoy nombre, correo y WhatsApp de los clientes pasan por FormSubmit, un tercero gratuito sin contrato ni garantías. Opción prevista: una función de Vercel (`api/`) con un servicio de correo, que incluya:
    - validación y límites en el servidor (los `maxlength` del navegador se pueden saltar);
    - límite de envíos y protección contra spam;
    - claves en variables de entorno de Vercel, nunca en el repositorio;
    - aviso de privacidad publicado.
 
    Al cambiarlo, actualizar `action` y `data-ajax` en `contacto.html`, la comprobación de la respuesta en `setupContactForm()` y la prueba "destino del formulario".
-4. **Textos definitivos de Servicios**: requisitos de crédito, planes, cobertura de entrega y formas de pago aceptadas.
-5. **Publicación**:
+3. **Textos definitivos de Servicios**: requisitos de crédito, planes, cobertura de entrega y formas de pago aceptadas.
+4. **Publicación**:
    - Plan Hobby de Vercel: verificar si sus términos permiten un sitio comercial. Si no, una alternativa gratuita es Cloudflare Pages, sin cambios en el código.
    - Si se usa un dominio propio, actualizar las URLs absolutas de `og:url`, `og:image`, `twitter:image` y `canonical` en cada página.
-6. Opcionales:
+5. Opcionales:
    - Comprimir más los videos (3.4 y 5.8 MB) con `ffmpeg` (CRF 28, 720p) si la carga en datos móviles se siente lenta.
    - Copiar el bloque de metadatos para compartir en cada página nueva, cambiando `og:url`, `canonical`, título y descripción.
 
 ## Orden sugerido
 
-Activar FormSubmit (justo después del deploy) → formalizar el endpoint seguro → publicar Cklass Glamour (en cualquier momento) → textos definitivos de Servicios → optimización de videos.
+Formalizar el endpoint seguro → publicar Cklass Glamour (en cualquier momento) → textos definitivos de Servicios → optimización de videos.
 
 ## Cómo retomar
 
