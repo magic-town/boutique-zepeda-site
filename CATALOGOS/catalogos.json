@@ -63,6 +63,13 @@
       "temporada": "Otoño-Invierno 2026",
       "portada": "/CATALOGOS/PORTADAS/Cklass/glamour.webp",
       "pdf": ""
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Abrigador",
+      "temporada": "2026-2027",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/abrigador.webp",
+      "pdf": "2026-2027/price-shoes-abrigador.pdf"
     }
   ]
 }
