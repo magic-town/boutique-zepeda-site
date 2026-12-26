@@ -26,9 +26,8 @@
   <meta name="twitter:description" content="Mineral de Angangueo y la historia de la familia Zepeda y el Cine Palacio.">
   <meta name="twitter:image" content="https://boutique-zepeda.vercel.app/HOME/miniatura.jpg">
   <link rel="icon" href="/HOME/1_SECCION/logo_ocean.webp" type="image/webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap">
+  <link rel="preload" href="/fuentes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fuentes/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="/js/main.js" defer></script>
@@ -80,21 +79,32 @@
 
     <!-- 1. Mineral de Angangueo -->
     <section class="town container" aria-labelledby="titulo-angangueo">
+      <!-- Venas del ala de la mariposa monarca (decorativo) -->
+      <svg class="town__wing" viewBox="0 0 620 560" aria-hidden="true">
+        <path d="M40 300C150 160 360 42 540 40c42 2 46 36 26 72-34 70-80 146-126 220-118 18-280 8-400-32Z"/>
+        <path d="M530 58c24 4 22 30 10 54-34 68-76 134-118 202"/>
+        <path d="M40 300c100-90 190-150 290-170 15 35 5 70-20 95-90 45-180 70-270 75Z"/>
+        <path d="M330 130 530 58M336 146l206-38M339 165l176-6M337 186l148 24M328 206l128 46M310 225l118 80M205 279l200 46"/>
+        <path d="M40 300c120 45 260 52 400 45 40 55 0 145-90 175-110 25-240-75-310-220Z"/>
+        <path d="M418 358c26 48-10 120-78 146-52 12-106-6-154-42"/>
+        <path d="M40 300c70 30 150 60 210 75 5 35-15 55-40 60-70-25-130-75-170-135Z"/>
+        <path d="M250 375l176 6M251 390l154 50M244 410l108 86M228 428l54 76M208 435l-8 40"/>
+      </svg>
       <h2 class="section-title" id="titulo-angangueo">Mineral de Angangueo</h2>
-      <div class="town__text fade-up reveal">
+      <div class="town__text">
         <p>Entre montañas y bosques de oyamel, Angangueo creció al ritmo de sus minas. Esa herencia sigue viva en sus calles empedradas, sus templos y sus casas de teja, que hoy le dan su carácter de Pueblo Mágico.</p>
         <p>Cada invierno, millones de mariposas monarca llegan a los bosques que lo rodean. La Reserva de la Biosfera Mariposa Monarca, Patrimonio Mundial de la UNESCO desde 2008, hace de esta región uno de los grandes destinos naturales de Michoacán.</p>
       </div>
       <div class="gallery">
-        <figure class="gallery__item gallery__item--large fade-up reveal">
+        <figure class="gallery__item gallery__item--large">
           <img src="/ABOUT_US/tio.webp" alt="Calle empedrada de Angangueo con casas de colores, la torre del templo y el cerro al fondo" width="1536" height="1024" decoding="async">
           <figcaption>Calles de Angangueo</figcaption>
         </figure>
-        <figure class="gallery__item fade-up reveal">
+        <figure class="gallery__item">
           <img src="/ABOUT_US/simon.webp" alt="Vista aérea del templo de cantera con su cúpula clara, entre techos de teja" width="700" height="450" loading="lazy" decoding="async">
           <figcaption>Templo de San Simón</figcaption>
         </figure>
-        <figure class="gallery__item fade-up reveal">
+        <figure class="gallery__item">
           <img src="/ABOUT_US/palacio.webp" alt="Fachada amarilla y roja con balcones de madera; en la planta baja, la tienda con ropa en exhibición" width="1536" height="1024" loading="lazy" decoding="async">
           <figcaption>El antiguo Cine Palacio, hoy Boutique Zepeda</figcaption>
         </figure>
@@ -102,18 +112,21 @@
     </section>
 
     <!-- 2. Familia Zepeda (texto literal de INIT.md) -->
-    <section class="family container" aria-labelledby="titulo-familia">
-      <h2 class="section-title" id="titulo-familia">Familia Zepeda: Cine Palacio y Centro Social</h2>
+    <section class="family" aria-labelledby="titulo-familia">
+      <div class="container">
+      <div class="cinema-sign"><h2 class="cinema-sign__title" id="titulo-familia">Familia Zepeda: Cine Palacio y Centro Social</h2></div>
       <div class="family__grid">
-        <div class="family__media fade-up reveal">
-          <img src="/ABOUT_US/cine_palacio.webp" alt="Escena de época: un hombre de traje y sombrero camina frente a la marquesina iluminada del Cine Palacio" width="980" height="1605" loading="lazy" decoding="async">
-        </div>
-        <div class="family__text fade-up reveal">
+        <figure class="family__media">
+          <img src="/ABOUT_US/cine_palacio.webp" alt="Recreación: un hombre de traje y sombrero camina frente a la marquesina iluminada del Cine Palacio" width="980" height="1605" loading="lazy" decoding="async">
+          <figcaption>Recreación con inteligencia artificial del Cine Palacio y su propietario</figcaption>
+        </figure>
+        <div class="family__text">
           <p>El local se encuentra ubicado en el inmueble que alguna vez albergó el <strong>Cine Palacio</strong>, cuya historia coincide con la época dorada del cine mexicano y el auge de la explotación minera en el municipio.</p>
           <p>En su momento, fue un centro de entretenimiento innovador que reflejaba la importancia de Angangueo como punto de referencia en el estado. Con el paso del tiempo, el inmueble evolucionó y albergó diferentes negocios, hasta convertirse en un espacio de convivencia social que conserva una tradición cultural muy arraigada: el juego de billar.</p>
           <p>La familia Zepeda ha sido anfitriona y responsable de este inmueble durante más de 90 años. Por su parte, hace ya 24 años incursionó en un nuevo giro comercial: la venta de artículos de vestir y moda.</p>
           <p>Hoy, el negocio se encuentra consolidado, respaldado por una trayectoria familiar y una visión sólida de crecimiento y posicionamiento comercial, manteniendo el vínculo con la historia y la identidad de Angangueo.</p>
         </div>
+      </div>
       </div>
     </section>
   </main>

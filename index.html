@@ -26,9 +26,8 @@
   <meta name="twitter:description" content="Moda, calzado y estilo de vida en Mineral de Angangueo. Catálogos, facilidades de pago y entregas.">
   <meta name="twitter:image" content="https://boutique-zepeda.vercel.app/HOME/miniatura.jpg">
   <link rel="icon" href="/HOME/1_SECCION/logo_ocean.webp" type="image/webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap">
+  <link rel="preload" href="/fuentes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fuentes/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="/js/main.js" defer></script>
@@ -74,25 +73,26 @@
   <main id="contenido">
     <!-- 1. Hero -->
     <section class="hero" aria-label="Presentación">
-      <div class="container">
-        <div class="media-frame media-frame--wide">
-          <video class="media-frame__video" autoplay muted loop playsinline preload="metadata"
-                 poster="/HOME/1_SECCION/hero-poster.webp" aria-hidden="true">
-            <source src="/HOME/1_SECCION/hero.mp4" type="video/mp4">
-          </video>
-        </div>
+      <video class="hero__video" autoplay muted loop playsinline preload="metadata"
+             poster="/HOME/1_SECCION/hero-poster.webp" aria-hidden="true">
+        <source src="/HOME/1_SECCION/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero__band">
+        <div class="container hero__inner">
         <p class="typewriter" data-phrases='["Renueva tu imagen, estrena felicidad.", "Viste tu estilo, vive tu esencia.", "Tu estilo, con un toque de distinción."]'>
           <span class="typewriter__text" aria-hidden="true">Renueva tu imagen, estrena felicidad.</span><span class="typewriter__cursor" aria-hidden="true"></span>
           <span class="visually-hidden">Renueva tu imagen, estrena felicidad. Viste tu estilo, vive tu esencia. Tu estilo, con un toque de distinción.</span>
         </p>
+        <a class="btn hero__btn" href="/catalogos">Ver catálogos</a>
+        </div>
       </div>
     </section>
 
     <!-- 2. Segundo hero y marca -->
     <section class="brand" aria-labelledby="brand-title">
-      <div class="container brand__grid">
-        <div class="media-frame">
-          <video class="media-frame__video" autoplay muted loop playsinline preload="metadata"
+      <div class="brand__grid">
+        <div class="brand__media">
+          <video class="brand__video" autoplay muted loop playsinline preload="metadata"
                  poster="/HOME/2_SECCION/portada-poster.webp" aria-hidden="true">
             <source src="/HOME/2_SECCION/portada.mp4" type="video/mp4">
           </video>
@@ -107,10 +107,12 @@
 
     <!-- 3. Bienvenida y marquesina -->
     <section class="welcome" aria-labelledby="welcome-title">
-      <div class="container">
-        <div class="welcome__card reveal">
+      <div class="container welcome__grid">
+        <div>
           <h2 class="welcome__title" id="welcome-title">¡Bienvenid@s a Boutique Zepeda!</h2>
           <p class="welcome__lead">Donde la elegancia y el estilo se viven con naturalidad.</p>
+        </div>
+        <div class="welcome__text">
           <p>Descubre nuestra selección de marcas y productos para tu guardarropa, accesorios, hogar y estilo de vida.</p>
           <p>Explora, elige y disfruta de nuestras opciones de compra, facilidades de pago y entregas.</p>
         </div>
@@ -140,7 +142,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer teja">
     <div class="container site-footer__inner">
       <p class="site-footer__name">Boutique Zepeda</p>
       <address class="site-footer__info">

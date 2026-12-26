@@ -189,7 +189,7 @@
     }
 
     function card(item, base, headingTag) {
-      var li = el("li", "catalog-card reveal");
+      var li = el("li", "catalog-card");
 
       var cover = el("div", "catalog-card__cover");
       var img = el("img");
@@ -302,7 +302,6 @@
             inSeason.forEach(function (item) {
               var node = card(item, base, season ? "h4" : "h3");
               grid.appendChild(node);
-              observeReveal(node);
             });
           });
           group.hidden = mine.length === 0;

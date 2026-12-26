@@ -4,12 +4,14 @@ _Última actualización: 2026-12-25_
 
 ## Hecho
 
+**MVP terminado y listo para compartirse como perfil digital de la tienda** (declarado por el usuario el 2026-12-25). El 2026-12-25 se rediseñaron las 5 páginas sobre ese MVP; la dirección está en `DESIGN.md` y la jerarquía de guías de diseño en `CLAUDE.md`.
+
 ### HOME (`index.html`): MVP completo
 
 - Encabezado fijo con la fachada de fondo, el logo y un menú con subrayado animado; hamburguesa en móvil.
-- Hero en video (`hero.mp4`) y texto dinámico con los 3 slogans.
-- Segundo hero: video `portada.mp4` y "Boutique Zepeda · Angangueo, Michoacán", que aparece desenfocado y luego se enfoca.
-- Tarjeta de bienvenida, marquesina de 6 marcas más la tarjeta "Catálogo propio" de Boutique Zepeda (de derecha a izquierda), botones de redes fijos y footer con datos de contacto.
+- Hero en video de orilla a orilla (`hero.mp4`) con una franja petróleo: texto dinámico con los 3 slogans y botón "Ver catálogos".
+- Segundo video (`portada.mp4`) pegado al borde y "Boutique Zepeda · Angangueo, Michoacán", que aparece desenfocado y luego se enfoca.
+- Franja de bienvenida, marquesina de 6 marcas más la tarjeta "Catálogo propio" de Boutique Zepeda (de derecha a izquierda), botones de redes fijos y footer con datos de contacto.
 - Accesibilidad: enlace "Saltar al contenido", `aria-current`, alternativa para lectores de pantalla del texto dinámico y soporte completo de `prefers-reduced-motion`.
 - Posters `.webp` de los dos videos (primer fotograma).
 - Miniatura para compartir (Open Graph y Twitter Card) en `index.html`: `HOME/miniatura.jpg` (890×490; el original está en `HOME/miniatura.webp`), con URLs absolutas a `https://boutique-zepeda.vercel.app/`.
@@ -29,15 +31,16 @@ _Última actualización: 2026-12-25_
 ### Acerca de nosotros (`acerca.html`): MVP
 
 - "Mineral de Angangueo": texto breve (minería, Pueblo Mágico, monarca y UNESCO) y galería de 3 imágenes: `tio.webp`, `simon.webp` y `palacio.webp`.
-- "Familia Zepeda: Cine Palacio y Centro Social": texto literal de `INIT.md` con `cine_palacio.webp`.
+- "Familia Zepeda: Cine Palacio y Centro Social": sección oscura con marquesina de focos, texto literal de `INIT.md` y `cine_palacio.webp`. La imagen es una recreación con IA (aparece el dueño del cine) y su pie lo aclara; no lleva nombre salvo que la familia lo autorice.
 
-### Servicios (`servicios.html`): MVP con texto genérico
+### Servicios (`servicios.html`)
 
-- 4 tarjetas: línea de crédito, plan de pagos, entrega a domicilio y formas de pago. No prometen montos, plazos, costos ni zonas. Cierra con un botón a WhatsApp.
+- Filas sin tarjetas: línea de crédito con sus requisitos, plan de pagos y formas de pago (efectivo, transferencia, tarjeta solo en Angangueo, meses sin intereses con "Consulta condiciones").
+- Zona de entrega con foto: San José del Rincón (Estado de México), Ocampo y Angangueo (Michoacán). Cierra con un botón a WhatsApp.
 
 ### Contacto (`contacto.html`): MVP con envío provisional
 
-- Encabezado con degradado de la paleta, tarjetas con los datos de la tienda y formulario "Déjanos tus comentarios".
+- Encabezado con degradado de la paleta, un panel con los datos de la tienda y formulario "Déjanos tus comentarios".
 - Límites: Nombre 38, email 60, WhatsApp 12 (opcional), Comentarios 80.
 - **Envío provisional con FormSubmit** hacia `boutiquezepeda@gmail.com`: `setupContactForm()` en `js/main.js` usa `fetch`; sin JavaScript se hace el POST normal. Solo confirma si FormSubmit responde `success: true`; si falla, conserva lo escrito y ofrece WhatsApp.
 - **FormSubmit ya está registrado y activo**: el usuario confirmó (2026-12-22) que recibió con éxito el correo que le envió.
@@ -52,6 +55,7 @@ _Última actualización: 2026-12-25_
 
 ### Cimientos para las demás páginas
 
+- Tipografías alojadas en `fuentes/`, sin Google Fonts: con su servidor lento la página quedaba en blanco (hasta 8 s medidos el 2026-12-25).
 - `css/styles.css` y `js/main.js` son compartidos: encabezado, menú, redes y tokens.
 - `vercel.json` con `cleanUrls` y `.vercelignore`.
 - Documentación: `PRODUCT.md`, `DESIGN.md`, `README.md` y `CLAUDE.md`.
@@ -64,6 +68,7 @@ _Última actualización: 2026-12-25_
 | El encabezado, el menú y las redes se **copian** en cada `.html` | Es la consecuencia de no usar build. Si cambian, hay que editar las 5 páginas |
 | Rutas limpias: `/catalogos`, `/acerca`, `/servicios`, `/contacto` | Los archivos deben llamarse `catalogos.html`, `acerca.html`, `servicios.html` y `contacto.html` |
 | PRODUCT.md y DESIGN.md escritos a mano (sin la skill impeccable) | Lo eligió el usuario |
+| `DESIGN.md` manda sobre las skills; `unslop-anything` revisa y `unslop` apoya | Que el sitio no cambie de estilo con cada plugin (ver `CLAUDE.md`) |
 | Footer solo en HOME | Lo pide `INIT.md` |
 | Catálogos PDF en **GitHub Releases** de `magic-town/bz-catalogos`, un release por temporada (`oi-2026`, `2026-2027`) | Gratis, admite archivos de menos de 2 GiB, sin límite de tamaño total ni de ancho de banda (documentación de GitHub, diciembre de 2026), y no ocupa espacio del repo ni de Vercel |
 | El sitio es el **único canal** para repartir catálogos | En WhatsApp se comparte siempre `https://boutique-zepeda.vercel.app/catalogos` |
@@ -83,7 +88,7 @@ Las 5 páginas del menú ya están construidas.
    - aviso de privacidad publicado.
 
    Al cambiarlo, actualizar `action` y `data-ajax` en `contacto.html`, la comprobación de la respuesta en `setupContactForm()` y la prueba "destino del formulario".
-3. **Textos definitivos de Servicios**: requisitos de crédito, planes, cobertura de entrega y formas de pago aceptadas.
+3. **Ampliar Servicios**: más detalles de los requisitos de crédito, los planes de pago y las condiciones de los meses sin intereses.
 4. **Publicación**:
    - Plan Hobby de Vercel: verificar si sus términos permiten un sitio comercial. Si no, una alternativa gratuita es Cloudflare Pages, sin cambios en el código.
    - Si se usa un dominio propio, actualizar las URLs absolutas de `og:url`, `og:image`, `twitter:image` y `canonical` en cada página.
@@ -93,7 +98,7 @@ Las 5 páginas del menú ya están construidas.
 
 ## Orden sugerido
 
-Formalizar el endpoint seguro → publicar los catálogos nuevos (en cualquier momento) → textos definitivos de Servicios → optimización de videos.
+Formalizar el endpoint seguro → publicar los catálogos nuevos (en cualquier momento) → ampliar Servicios → optimización de videos.
 
 ## Cómo retomar
 

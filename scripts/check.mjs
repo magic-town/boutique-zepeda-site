@@ -40,6 +40,7 @@ let id = 0;
 const pending = new Map();
 const errors = [];
 const failed = [];
+const external = new Set();
 ws.addEventListener("message", (ev) => {
   const msg = JSON.parse(ev.data);
   if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); return; }
@@ -47,6 +48,7 @@ ws.addEventListener("message", (ev) => {
   if (msg.method === "Runtime.consoleAPICalled" && ["error", "warning"].includes(msg.params.type))
     errors.push(`${msg.params.type}: ` + msg.params.args.map((a) => a.value ?? a.description).join(" "));
   if (msg.method === "Log.entryAdded" && msg.params.entry.level === "error") errors.push("log: " + msg.params.entry.text + " " + (msg.params.entry.url || ""));
+  if (msg.method === "Network.requestWillBeSent" && /^https?:/.test(msg.params.request.url) && new URL(msg.params.request.url).host !== new URL(url).host) external.add(msg.params.request.url);
   if (msg.method === "Network.responseReceived" && msg.params.response.status >= 400) failed.push(`${msg.params.response.status} ${msg.params.response.url}`);
   if (msg.method === "Network.loadingFailed" && !msg.params.canceled) failed.push(`FAILED ${msg.params.errorText} ${msg.params.requestId}`);
 });
@@ -66,11 +68,18 @@ await send("Runtime.enable"); await send("Log.enable"); await send("Network.enab
 async function load(width, height = 900) {
   await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 600 });
   await send("Page.navigate", { url });
-  await sleep(3500);
+  // Se espera a que termine la carga (máximo 45 s)
+  for (let i = 0; i < 180 && !(await evaluate(`location.href !== "about:blank" && document.readyState === "complete"`)); i++) await sleep(250);
+  await sleep(2500);
 }
 
 // ================= HOME =================
 async function homeChecks() {
+  for (const [width, height] of [[375, 667], [1280, 800]]) {
+    await load(width, height);
+    const cta = await evaluate(`(() => { const a = document.querySelector(".hero__btn"); return {href: a.getAttribute("href"), bottom: Math.round(a.getBoundingClientRect().bottom), view: innerHeight}; })()`);
+    check(`"Ver catálogos" en la primera pantalla a ${width} px`, cta.href === "/catalogos" && cta.bottom <= cta.view, JSON.stringify(cta));
+  }
   await load(1440);
 
   const videos = await evaluate(`[...document.querySelectorAll("video")].map(v => ({paused: v.paused, muted: v.muted, loop: v.loop, t: v.currentTime, ready: v.readyState}))`);
@@ -216,36 +225,41 @@ async function catalogChecks() {
   }
 }
 
-// Recorre los bloques .reveal y comprueba que todos quedan visibles
-async function revealChecks() {
-  const total = await evaluate(`document.querySelectorAll(".reveal").length`);
-  for (let i = 0; i < total; i++) {
-    await evaluate(`document.querySelectorAll(".reveal")[${i}].scrollIntoView({block: "center", behavior: "instant"})`);
-    await sleep(300);
+// Carga las imágenes diferidas recorriendo la página
+async function scrollThrough() {
+  const height = await evaluate(`document.documentElement.scrollHeight`);
+  for (let y = 0; y < height; y += 600) {
+    await evaluate(`window.scrollTo({top: ${y}, behavior: "instant"})`);
+    await sleep(200);
   }
-  await sleep(1000);
-  const hidden = await evaluate(`[...document.querySelectorAll(".reveal")].filter(e => getComputedStyle(e).opacity !== "1").length`);
-  check("bloques visibles tras aparecer", total > 0 && hidden === 0, `total=${total} ocultos=${hidden}`);
+  await sleep(600);
 }
 
 // ================= Acerca de nosotros =================
 async function aboutChecks() {
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     await load(width, height);
-    await revealChecks();
+    await scrollThrough();
     const imgs = await evaluate(`[...document.querySelectorAll("main img")].map(i => ({src: i.getAttribute("src"), ok: i.complete && i.naturalWidth > 0, alt: i.alt.length > 0, w: Math.round(i.getBoundingClientRect().width), h: Math.round(i.getBoundingClientRect().height)}))`);
     check(`las 4 imágenes cargan, con alt y tamaño, a ${width} px`, imgs.length === 4 && imgs.every((i) => i.ok && i.alt && i.w > 200 && i.h > 120), JSON.stringify(imgs));
   }
   const titles = await evaluate(`[...document.querySelectorAll("main h2")].map(h => h.textContent)`);
   check("dos bloques: Angangueo y Familia Zepeda", titles.length === 2 && titles[0] === "Mineral de Angangueo" && titles[1].startsWith("Familia Zepeda"), JSON.stringify(titles));
+  const caption = await evaluate(`document.querySelector(".family__media figcaption").textContent`);
+  check("el pie aclara que la imagen es una recreación", caption === "Recreación con inteligencia artificial del Cine Palacio y su propietario", caption);
 }
 
 // ================= Servicios =================
 async function servicesChecks() {
   await load(1440);
-  await revealChecks();
-  const cards = await evaluate(`[...document.querySelectorAll(".service-card")].map(c => [c.querySelector("h2").textContent, c.querySelector("p").textContent.length > 20, !!c.querySelector("svg")])`);
-  check("4 servicios con icono y texto", JSON.stringify(cards.map((c) => c[0])) === JSON.stringify(["Línea de crédito", "Plan de pagos", "Entrega a domicilio", "Formas de pago"]) && cards.every((c) => c[1] && c[2]), JSON.stringify(cards));
+  await scrollThrough();
+  const services = await evaluate(`[...document.querySelectorAll("main h2")].map(h => [h.textContent, !!h.querySelector("svg")])`);
+  check("4 servicios con icono", JSON.stringify(services) === JSON.stringify(["Línea de crédito", "Plan de pagos", "Formas de pago", "Entrega a domicilio"].map((t) => [t, true])), JSON.stringify(services));
+  const text = await evaluate(`document.querySelector("main").textContent.replace(/\\s+/g, " ")`);
+  const facts = ["Nuestra tienda pide comprar un producto de contado o sistema de apartado para registrarlo en nuestra cartera de clientes", "Efectivo", "Transferencia bancaria", "Pago con tarjeta Solo Angangueo", "Meses sin intereses Consulta condiciones"];
+  check("requisitos de crédito y formas de pago", facts.every((f) => text.includes(f)), facts.filter((f) => !text.includes(f)).join(" | "));
+  const places = await evaluate(`[...document.querySelectorAll(".delivery__places li")].map(li => { const i = li.querySelector("img"); return [li.querySelector("p").textContent.trim(), i.complete && i.naturalWidth > 0 && i.alt.length > 0]; })`);
+  check("zona de entrega: 3 municipios con foto", JSON.stringify(places) === JSON.stringify(["San José del Rincón Estado de México", "Ocampo Michoacán", "Angangueo Michoacán"].map((t) => [t, true])), JSON.stringify(places));
   const cta = await evaluate(`document.querySelector(".services__note .btn").href`);
   check("botón a WhatsApp", cta === "https://wa.me/527151201476", cta);
 }
@@ -299,6 +313,9 @@ async function contactChecks() {
 // ================= Comunes a todas las páginas =================
 async function commonChecks(label) {
   await load(1440);
+  const fonts = await evaluate(`Promise.all(["400 16px Montserrat", "600 16px 'Cormorant Garamond'", "italic 500 16px 'Cormorant Garamond'", "16px 'Great Vibes'"].map(f => document.fonts.load(f).then(l => l.length === 1 && l[0].status === "loaded")))`);
+  check("tipografías propias cargadas", fonts.every(Boolean), JSON.stringify(fonts));
+  check("sin recursos de terceros", external.size === 0, [...external].join(", "));
   const active = await evaluate(`[...document.querySelectorAll(".site-nav__link[aria-current=page]")].map(a => a.textContent)`);
   check(`enlace activo = ${label}`, active.length === 1 && active[0] === label, JSON.stringify(active));
 
@@ -333,6 +350,10 @@ async function commonChecks(label) {
   check("encabezado fijo y estable junto al umbral (sin temblor)", headerPos === "fixed" && new Set(headerSamples).size === 1 && headerSamples[0] === "30:true", `${headerPos} ${headerSamples.join(" ")}`);
 
   await load(390, 844);
+  const small = await evaluate(`[...document.querySelectorAll(".btn, .contact-panel a, .site-footer__info a")].map(b => [b.textContent.trim(), Math.round(b.getBoundingClientRect().height), parseFloat(getComputedStyle(b).fontSize)]).filter(b => b[1] < 44 || b[2] < 14)`);
+  check("botones y enlaces de contacto: 44 px de alto y 14 px de texto", small.length === 0, JSON.stringify(small));
+  const tapArea = await evaluate(`[...document.querySelectorAll(".social-rail a")].every(a => { const r = a.getBoundingClientRect(), x = r.left + r.width / 2; return [r.top - 2, r.bottom + 2].every(y => document.elementFromPoint(x, y)?.closest("a") === a); })`);
+  check("redes con área táctil de 44 px", tapArea);
   await load(390, 844);
   const before = await evaluate(`({vis: getComputedStyle(document.getElementById("menu-principal")).visibility, toggle: getComputedStyle(document.querySelector(".nav-toggle")).display})`);
   await evaluate(`document.querySelector(".nav-toggle").click()`);

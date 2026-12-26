@@ -19,10 +19,10 @@ Clientas y clientes de Angangueo y la región, además de visitantes que llegan 
 
 | Página | Ruta | Contenido |
 |---|---|---|
-| HOME | `/` | Hero en video con slogans dinámicos, video de marca con "Boutique Zepeda · Angangueo, Michoacán", bienvenida, marquesina de marcas y footer con datos de contacto |
+| HOME | `/` | Hero en video con slogans dinámicos y botón a Catálogos, video de marca con "Boutique Zepeda · Angangueo, Michoacán", bienvenida, marquesina de marcas y footer con datos de contacto |
 | Catálogos | `/catalogos` | Portadas agrupadas por proveedor y, dentro de cada uno, por temporada; cada una lleva a la descarga del PDF completo. Sin footer |
 | Acerca de nosotros | `/acerca` | Mineral de Angangueo (turismo, historia minera, biosfera de la monarca, UNESCO) y Familia Zepeda: Cine Palacio y centro social. Sin footer |
-| Servicios | `/servicios` | Línea de crédito, plan de pagos, entrega a domicilio y formas de pago (texto genérico; faltan los detalles de cada servicio). Sin footer |
+| Servicios | `/servicios` | Línea de crédito y sus requisitos, plan de pagos, formas de pago y zona de entrega (San José del Rincón, Ocampo y Angangueo). Sin footer |
 | Contacto | `/contacto` | Datos de contacto y formulario "Déjanos tus comentarios". Sin footer |
 
 ## Datos de la tienda
@@ -32,6 +32,9 @@ Clientas y clientes de Angangueo y la región, además de visitantes que llegan 
 - Email: boutiquezepeda@gmail.com
 - Facebook: https://www.facebook.com/boutiquezepeda17
 - Instagram: https://www.instagram.com/boutiquezepeda17/
+- Zona de entrega: San José del Rincón (Estado de México), Ocampo y Angangueo (Michoacán).
+- Formas de pago: efectivo, transferencia bancaria, tarjeta (solo en Angangueo) y meses sin intereses (consulta condiciones).
+- Requisito de crédito: comprar antes un producto de contado o por apartado, para quedar en la cartera de clientes.
 
 ## Restricciones
 

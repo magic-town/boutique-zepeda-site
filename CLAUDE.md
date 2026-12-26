@@ -28,6 +28,18 @@ node scripts/check.mjs --reduced     # las mismas pruebas con prefers-reduced-mo
 - **Proponer un plan antes de escribir código**, alineado con `INIT.md`.
 - `PRODUCT.md` (objetivos, páginas, datos de la tienda) y `DESIGN.md` (paleta, tipografía, componentes, movimiento) son la fuente de verdad del producto y del diseño; `INIT.md` es la especificación original.
 
+## Quién manda en el diseño
+
+De mayor a menor jerarquía (decisión del usuario, 2026-12-25):
+
+1. La instrucción directa del usuario.
+2. `PRODUCT.md`: qué ofrece el sitio, a quién y con qué datos.
+3. `DESIGN.md`: cómo se ve (dirección, paleta, tipografía, componentes).
+4. `unslop-anything`: revisor principal (diseño genérico, usabilidad, accesibilidad).
+5. `unslop`: apoyo al componer secciones nuevas.
+
+`impeccable` y `/design` no se usan en este proyecto. Si una skill contradice a `DESIGN.md`, se le propone al usuario; si acepta, primero cambia `DESIGN.md` y después el código. `INIT.md` queda como referencia histórica y fuente de los textos literales. Las skills no están en el repositorio: `unslop-anything` se instala con `npx -y unslop-anything --agent claude --project`; `unslop` se declara en `.claude/settings.json`.
+
 ## Arquitectura
 
 - `css/styles.css` y `js/main.js` son compartidos por todas las páginas. Los tokens están en `:root` y deben coincidir con `DESIGN.md`.
@@ -51,7 +63,8 @@ Las carpetas de recursos corresponden a cada página:
 | `HOME/3_SECCION/` | HOME | Logos de marcas para la marquesina (de derecha a izquierda) |
 | `CATALOGOS/` | Catálogos | `encabezado.webp`, `catalogos.json` (lista de catálogos) y `PORTADAS/<Proveedor>/*.webp`, agrupadas por proveedor: Price Shoes, Pakar, Cklass. Logos de proveedor en `public/` (esta sí puede llamarse así: la restricción de Vercel es solo para la raíz) |
 | `ABOUT_US/` | Acerca de nosotros | `encabezado.webp`, `tio.webp`, `simon.webp` y `palacio.webp` (galería de Angangueo), `cine_palacio.webp` (sección "Familia Zepeda - Cine Palacio y Centro Social") |
-| `SERVICES/` | Servicios | `encabezado.webp` |
+| `fuentes/` | Todas | Montserrat, Cormorant Garamond (normal e itálica) y Great Vibes en WOFF2, con sus licencias OFL. No volver a enlazar Google Fonts |
+| `SERVICES/` | Servicios | `encabezado.webp` (hoy, la misma imagen que HOME), `ocampo.webp` y `san_jose.webp` (zona de entrega; la foto de Angangueo es `ABOUT_US/tio.webp`) |
 
 Contacto no tiene imagen de encabezado: `--header-bg` es un degradado de la paleta.
 
@@ -59,6 +72,7 @@ Contacto no tiene imagen de encabezado: `--header-bg` es un degradado de la pale
 
 ## Restricciones transversales
 
+- **Imágenes en `.webp`**: toda imagen nueva se convierte a WebP, sin metadatos y al tamaño de uso (`cwebp -q 80 -resize … -metadata none`). Se comprueba el resultado y se elimina el original. Única excepción: `HOME/miniatura.jpg`, porque WhatsApp y Facebook no siempre aceptan WebP.
 - **Botones de redes sociales en todas las páginas**: iconos redondos, en vertical, pegados a la barra de desplazamiento.
   - WhatsApp: `https://wa.me/527151201476` (lada de México: 52)
   - Facebook: https://www.facebook.com/boutiquezepeda17

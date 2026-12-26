@@ -26,9 +26,8 @@
   <meta name="twitter:description" content="Línea de crédito, plan de pagos, entrega a domicilio y diferentes formas de pago.">
   <meta name="twitter:image" content="https://boutique-zepeda.vercel.app/HOME/miniatura.jpg">
   <link rel="icon" href="/HOME/1_SECCION/logo_ocean.webp" type="image/webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap">
+  <link rel="preload" href="/fuentes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fuentes/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="/js/main.js" defer></script>
@@ -79,34 +78,62 @@
     </section>
 
     <section class="services container" aria-label="Nuestros servicios">
-      <ul class="services__grid">
-        <li class="service-card fade-up reveal">
-          <svg class="service-card__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg>
-          <h2 class="service-card__title">Línea de crédito</h2>
-          <p>Abre tu línea de crédito y estrena hoy. Te explicamos los requisitos en tienda o por WhatsApp.</p>
+      <ul class="services__list">
+        <li class="service">
+          <h2 class="service__title"><svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg>Línea de crédito</h2>
+          <div class="service__body">
+            <p>Abre tu línea de crédito. Te explicamos los detalles en tienda o por WhatsApp.</p>
+            <h3>Requisitos de crédito</h3>
+            <p>Nuestra tienda pide comprar un producto de contado o sistema de apartado para registrarlo en nuestra cartera de clientes.</p>
+          </div>
         </li>
-        <li class="service-card fade-up reveal">
-          <svg class="service-card__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 15l2.5 2.3 4.5-4.6"/></svg>
-          <h2 class="service-card__title">Plan de pagos</h2>
-          <p>Organiza tus compras con pagos a tu medida. Acordamos contigo el plan que mejor te acomode.</p>
+        <li class="service">
+          <h2 class="service__title"><svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 15l2.5 2.3 4.5-4.6"/></svg>Plan de pagos</h2>
+          <div class="service__body">
+            <p>Organiza tus compras con pagos a tu medida. Acordamos contigo el plan que mejor te acomode.</p>
+          </div>
         </li>
-        <li class="service-card fade-up reveal">
-          <svg class="service-card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 3.5l8.5 7.5M5.5 9.5v11h13v-11M9.5 20.5v-6h5v6"/></svg>
-          <h2 class="service-card__title">Entrega a domicilio</h2>
-          <p>Recibe tu pedido en casa. Consulta con nosotros la cobertura y los horarios.</p>
-        </li>
-        <li class="service-card fade-up reveal">
-          <svg class="service-card__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 12h.01M18 12h.01"/></svg>
-          <h2 class="service-card__title">Formas de pago</h2>
-          <p>Aceptamos diferentes formas de pago. Pregunta por la que prefieras.</p>
+        <li class="service">
+          <h2 class="service__title"><svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 12h.01M18 12h.01"/></svg>Formas de pago</h2>
+          <div class="service__body">
+            <ul class="service__options">
+              <li>Efectivo</li>
+              <li>Transferencia bancaria</li>
+              <li>Pago con tarjeta <small>Solo Angangueo</small></li>
+              <li>Meses sin intereses <small>Consulta condiciones</small></li>
+            </ul>
+          </div>
         </li>
       </ul>
+    </section>
 
-      <div class="services__note fade-up reveal">
-        <p>Estamos preparando más detalles de cada servicio. Mientras tanto, resolvemos tus dudas por WhatsApp.</p>
-        <a class="btn" href="https://wa.me/527151201476" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+    <section class="delivery teja" aria-labelledby="titulo-entrega">
+      <div class="container">
+        <h2 class="service__title" id="titulo-entrega"><svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 3.5l8.5 7.5M5.5 9.5v11h13v-11M9.5 20.5v-6h5v6"/></svg>Entrega a domicilio</h2>
+        <p>Recibe tu pedido en casa.</p>
+        <h3>Zona de entrega</h3>
+        <p>Hacemos entregas en los municipios de:</p>
+        <ul class="delivery__places">
+          <li>
+            <img src="/SERVICES/san_jose.webp" alt="Letras monumentales de San José del Rincón frente al quiosco" width="662" height="464" loading="lazy" decoding="async">
+            <p><strong>San José del Rincón</strong> Estado de México</p>
+          </li>
+          <li>
+            <img src="/SERVICES/ocampo.webp" alt="Letras monumentales de Ocampo decoradas con mariposas monarca" width="1200" height="800" loading="lazy" decoding="async">
+            <p><strong>Ocampo</strong> Michoacán</p>
+          </li>
+          <li>
+            <img src="/ABOUT_US/tio.webp" alt="Calle empedrada de Angangueo con casas de colores" width="1536" height="1024" loading="lazy" decoding="async">
+            <p><strong>Angangueo</strong> Michoacán</p>
+          </li>
+        </ul>
       </div>
     </section>
+
+    <div class="services__note container">
+      <p>Resolvemos tus dudas por WhatsApp.</p>
+      <a class="btn" href="https://wa.me/527151201476" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+    </div>
   </main>
 </body>
 </html>

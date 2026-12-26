@@ -9,3 +9,7 @@ dist/
 build/
 .DS_Store
 .directory
+
+# Skills de terceros: se reinstalan con npx -y unslop-anything --agent claude --project
+.claude/skills/
+.unslop-anything/
