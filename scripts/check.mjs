@@ -169,15 +169,51 @@ async function catalogChecks() {
   const hidden = await evaluate(`[...document.querySelectorAll(".catalog-card")].filter(c => getComputedStyle(c).opacity !== "1").length`);
   check("tarjetas visibles tras aparecer", hidden === 0, `ocultas=${hidden}`);
 
-  // El ancla de un proveedor no queda bajo el encabezado fijo
-  await evaluate(`window.scrollTo({top: 0, behavior: "instant"}); document.querySelector('.catalogs-nav a[href="#pakar"]').click()`);
-  await sleep(1500);
-  const anchor = await evaluate(`(() => ({title: Math.round(document.getElementById("titulo-pakar").getBoundingClientRect().top), header: Math.round(document.querySelector(".site-header").getBoundingClientRect().bottom)}))()`);
-  check("ancla de proveedor visible bajo el encabezado", anchor.title >= anchor.header, JSON.stringify(anchor));
+  // Panel: un enlace por temporada, con su número de catálogos y un destino real
+  const panel = await evaluate(`[...document.querySelectorAll(".catalogs-panel__group")].flatMap(g => [...g.querySelectorAll("li a")].map(a => [g.querySelector(".catalogs-panel__brand").textContent.trim(), a.querySelector(".catalogs-panel__label").textContent, parseInt(a.querySelector(".catalogs-panel__count").textContent, 10)]))`);
+  check("panel: temporadas y números según el JSON", JSON.stringify(panel) === JSON.stringify(expectedSubs), JSON.stringify(panel));
+  const targets = await evaluate(`[...document.querySelectorAll(".catalogs-panel a")].map(a => {
+    const t = document.getElementById(a.hash.slice(1));
+    const season = a.closest("li") && a.querySelector(".catalogs-panel__label").textContent;
+    return [a.hash, !!t && (!season || t.querySelector(".catalog-subgroup__title")?.textContent === season) && document.querySelectorAll(a.hash).length === 1];
+  })`);
+  check("panel: cada enlace lleva a su sección", targets.length > 0 && targets.every((t) => t[1]), JSON.stringify(targets));
+
+  // Las anclas no quedan bajo el encabezado fijo
+  const anchorTop = (hash) => evaluate(`(() => ({y: scrollY, top: Math.round(document.querySelector("${hash}").getBoundingClientRect().top), header: Math.round(document.querySelector(".site-header").getBoundingClientRect().bottom), view: innerHeight}))()`);
+  const visible = (a) => a.y > 0 && a.top >= a.header && a.top < a.view / 2;
+  for (const [hash, title] of [["#pakar", "#titulo-pakar"], ["#pakar-premium", "#pakar-premium"], ["#cklass-sportbrands", "#cklass-sportbrands"]]) {
+    await evaluate(`window.scrollTo({top: 0, behavior: "instant"}); document.querySelector('.catalogs-panel a[href="${hash}"]').click()`);
+    await sleep(1800);
+    const a = await anchorTop(title);
+    check(`ancla ${hash} visible bajo el encabezado`, visible(a), JSON.stringify(a));
+  }
+
+  // Entrada directa con ancla (enlace compartido)
+  const pageUrl = url;
+  await send("Page.navigate", { url: "about:blank" });
+  url = pageUrl + "#pakar-premium";
+  await load(1440);
+  url = pageUrl;
+  const direct = await anchorTop("#pakar-premium");
+  check("entrada directa a una temporada", visible(direct), JSON.stringify(direct));
+  await send("Page.navigate", { url: "about:blank" });
+
+  // Si falla el JSON se oculta el panel y queda el aviso
+  const stub = await send("Page.addScriptToEvaluateOnNewDocument", { source: `window.fetch = () => Promise.reject(new Error("sin red"))` });
+  await load(1440);
+  const failure = await evaluate(`({panel: getComputedStyle(document.querySelector(".catalogs-panel")).display, notice: !!document.querySelector(".catalogs-intro > .catalogs-notice a")})`);
+  check("sin JSON: aviso en lugar del panel", failure.panel === "none" && failure.notice, JSON.stringify(failure));
+  await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: stub.result.identifier });
 
   await load(390, 844);
   const cols = await evaluate(`getComputedStyle(document.querySelector(".catalog-grid")).gridTemplateColumns.split(" ").length`);
   check("2 columnas en 390 px", cols === 2, `columnas=${cols}`);
+  for (const width of [390, 320]) {
+    if (width !== 390) await load(width, 700);
+    const m = await evaluate(`(() => { const rail = document.querySelector(".social-rail").getBoundingClientRect().left; const links = [...document.querySelectorAll(".catalogs-panel a")].map(a => a.getBoundingClientRect()); return {overflow: document.documentElement.scrollWidth - innerWidth, rail: Math.round(rail), right: Math.round(Math.max(...links.map(r => r.right))), minHeight: Math.min(...links.map(r => r.height))}; })()`);
+    check(`panel en ${width} px: sin desborde, libre de las redes y enlaces de 44 px`, m.overflow <= 0 && m.right <= m.rail && m.minHeight >= 44, JSON.stringify(m));
+  }
 }
 
 // Recorre los bloques .reveal y comprueba que todos quedan visibles

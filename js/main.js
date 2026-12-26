@@ -219,8 +219,46 @@
       return li;
     }
 
+    function seasonsOf(group) {
+      return (group.dataset.temporadas || "").split("|").filter(Boolean);
+    }
+
+    // "Otoño-Invierno 26-27" → "otono-invierno-26-27"
+    function slug(text) {
+      return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
+    /* Panel: una columna por proveedor, con un enlace por temporada */
+    var panel = document.querySelector(".catalogs-panel");
+
+    function panelList(group) {
+      var brand = document.getElementById("panel-" + group.id);
+      return brand && brand.closest(".catalogs-panel__group").querySelector(".catalogs-panel__list");
+    }
+
+    function panelItem(group, season, id, count) {
+      var li = el("li");
+      var link = el("a", "catalogs-panel__link");
+      link.href = "#" + id;
+      link.appendChild(el("span", "catalogs-panel__label", season || "Otros catálogos"));
+      link.appendChild(document.createTextNode(" "));
+      var number = el("span", "catalogs-panel__count", String(count));
+      number.appendChild(el("span", "visually-hidden", (count === 1 ? " catálogo de " : " catálogos de ") + group.dataset.proveedor));
+      link.appendChild(number);
+      li.appendChild(link);
+      return li;
+    }
+
+    // Reserva las filas mientras llega el JSON, para que la página no salte
+    groups.forEach(function (group) {
+      var list = panelList(group);
+      if (list) list.style.setProperty("--rows", seasonsOf(group).length);
+    });
+
     function showError() {
       var intro = document.querySelector(".catalogs-intro");
+      if (panel) panel.hidden = true;
       var notice = el("p", "catalogs-notice", "No pudimos cargar los catálogos. Pídelos por ");
       var link = el("a", "", "WhatsApp");
       link.href = "https://wa.me/527151201476";
@@ -242,7 +280,8 @@
         groups.forEach(function (group) {
           var mine = items.filter(function (item) { return item.proveedor === group.dataset.proveedor; });
           // Orden declarado en el HTML; una temporada no declarada va al final
-          var seasons = (group.dataset.temporadas || "").split("|").filter(Boolean);
+          var seasons = seasonsOf(group);
+          var list = panelList(group);
           mine.forEach(function (item) {
             var season = item.temporada || "";
             if (seasons.indexOf(season) !== -1) return;
@@ -254,6 +293,8 @@
             var inSeason = mine.filter(function (item) { return (item.temporada || "") === season; });
             if (!inSeason.length) return;
             var block = el("div", "catalog-subgroup");
+            block.id = group.id + "-" + (slug(season) || "otros");
+            if (list) list.appendChild(panelItem(group, season, block.id, inSeason.length));
             if (season) block.appendChild(el("h3", "catalog-subgroup__title", season));
             var grid = el("ul", "catalog-grid");
             block.appendChild(grid);
@@ -265,9 +306,14 @@
             });
           });
           group.hidden = mine.length === 0;
-          var shortcut = document.querySelector('.catalogs-nav a[href="#' + group.id + '"]');
-          if (shortcut) shortcut.hidden = group.hidden;
+          if (list) {
+            list.style.removeProperty("--rows");
+            list.parentNode.hidden = group.hidden;
+          }
         });
+        // Las secciones no existían cuando el navegador buscó el ancla de la URL
+        var target = location.hash && document.getElementById(location.hash.slice(1));
+        if (target && target.closest(".catalog-group")) target.scrollIntoView({ behavior: "instant" });
       })
       .catch(showError);
   }

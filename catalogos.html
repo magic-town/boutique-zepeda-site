@@ -75,11 +75,21 @@
     <section class="catalogs-intro container">
       <h1 class="page-title">Catálogos</h1>
       <span class="page-title__rule" aria-hidden="true"></span>
-      <p class="catalogs-intro__lead">Elige tu marca favorita y descarga el catálogo completo de la temporada.</p>
-      <nav class="catalogs-nav" aria-label="Proveedores">
-        <a class="catalogs-nav__link" href="#price-shoes">Price Shoes</a>
-        <a class="catalogs-nav__link" href="#pakar">Pakar</a>
-        <a class="catalogs-nav__link" href="#cklass">Cklass</a>
+      <p class="catalogs-intro__lead">Usa el panel para explorar nuestra amplia gama de productos y marcas por temporada</p>
+      <!-- Las temporadas y el número de catálogos los agrega renderCatalogs() -->
+      <nav class="catalogs-panel" aria-label="Catálogos por proveedor y temporada">
+        <div class="catalogs-panel__group">
+          <p class="catalogs-panel__brand"><a class="catalogs-panel__link" id="panel-price-shoes" href="#price-shoes"><span class="catalogs-panel__label">Price Shoes</span></a></p>
+          <ul class="catalogs-panel__list" aria-labelledby="panel-price-shoes"></ul>
+        </div>
+        <div class="catalogs-panel__group">
+          <p class="catalogs-panel__brand"><a class="catalogs-panel__link" id="panel-pakar" href="#pakar"><span class="catalogs-panel__label">Pakar</span></a></p>
+          <ul class="catalogs-panel__list" aria-labelledby="panel-pakar"></ul>
+        </div>
+        <div class="catalogs-panel__group">
+          <p class="catalogs-panel__brand"><a class="catalogs-panel__link" id="panel-cklass" href="#cklass"><span class="catalogs-panel__label">Cklass</span></a></p>
+          <ul class="catalogs-panel__list" aria-labelledby="panel-cklass"></ul>
+        </div>
       </nav>
       <noscript>
         <p class="catalogs-notice">Activa JavaScript para ver los catálogos, o pídelos por <a href="https://wa.me/527151201476" target="_blank" rel="noopener">WhatsApp</a>.</p>

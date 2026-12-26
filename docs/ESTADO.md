@@ -1,6 +1,6 @@
 # Estado del proyecto y próximos pasos
 
-_Última actualización: 2026-12-22_
+_Última actualización: 2026-12-25_
 
 ## Hecho
 
@@ -16,7 +16,8 @@ _Última actualización: 2026-12-22_
 
 ### Catálogos (`catalogos.html`): 49 de 49 con descarga
 
-- Encabezado con `CATALOGOS/encabezado.webp`, sin footer. Introducción con accesos rápidos a cada proveedor.
+- Encabezado con `CATALOGOS/encabezado.webp`, sin footer. Introducción con un panel de proveedores y temporadas.
+- El panel lo llena `renderCatalogs()` con las mismas temporadas y el número de catálogos de cada una; no hay que editarlo a mano. Cada temporada tiene su ancla (`#pakar-premium`, `#cklass-otono-invierno-26-27`) y se puede compartir: `https://boutique-zepeda.vercel.app/catalogos#pakar-premium`.
 - Tres grupos con el logo del proveedor (`CATALOGOS/public/`) y 49 tarjetas: portada, categoría y botón de descarga.
 - Subcategorías por temporada. Price Shoes: 2026-2027, Otoño-Invierno 26-27, Importados. Pakar: Otoño-Invierno 26-27, Premium, 2026-2027. Cklass: Otoño-Invierno 26-27 (11 catálogos) y Sportbrands (2).
 - El orden está en `data-temporadas` de cada sección de `catalogos.html`. Una temporada nueva aparece al final hasta que se agregue ahí.

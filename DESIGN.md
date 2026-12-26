@@ -40,7 +40,8 @@ Copiar el bloque HTML de `index.html` tal cual. Están marcados con comentarios.
 
 ## Componentes de Catálogos
 
-- **Introducción**: título de página (`.page-title`, serif 600 en petróleo) con la línea dorada (`.page-title__rule`), una línea en itálica y accesos rápidos a cada proveedor (`.catalogs-nav__link`): píldoras con borde dorado que se rellenan de petróleo al pasar el cursor.
+- **Introducción**: título de página (`.page-title`, serif 600 en petróleo) con la línea dorada (`.page-title__rule`) y una línea en itálica.
+- **Panel de catálogos** (`.catalogs-panel`): un solo recuadro `--teal-900` con borde dorado y una columna por proveedor, separadas por filetes dorados tenues. Proveedor en serif `--gold-soft` (texto, no logo: el logo ya encabeza su sección); temporadas en Montserrat marfil, con filas de 44 px y el número de catálogos junto al nombre. Usa el subrayado animado del menú. En 860 px o menos, una columna; el número no se alinea a la derecha para que no lo tapen las redes.
 - **Grupo por proveedor** (`.catalog-group`): el título es el logo del proveedor (`CATALOGOS/public/*.webp`, 150 a 200 px de ancho, con `alt`), seguido de una línea dorada que se desvanece hacia la derecha.
 - **Subcategoría por temporada** (`.catalog-subgroup`): subtítulo serif en petróleo y su propia grilla. Sin temporada no hay subtítulo y va al inicio del grupo. La grilla es `auto-fill, minmax(230px, 1fr)`: 4 columnas en escritorio y 2 fijas en 600 px o menos.
 - **Tarjeta de catálogo** (`.catalog-card`): fondo blanco, borde dorado tenue, radio de 18 px y `--shadow`. Portada en un recuadro 3:4 con `object-fit: contain` sobre un degradado petróleo muy claro, para no recortar portadas de proporciones distintas. Debajo, la categoría (serif) y el botón; la temporada la dice el subtítulo. Se eleva al pasar el cursor (solo con `hover`) y aparece con `.reveal`.
