@@ -576,7 +576,7 @@ a { color: inherit; }
   color: var(--ivory);
 }
 
-/* Colores de proveedor: excepción a prueba, solo en este panel (ver DESIGN.md) */
+/* Colores de proveedor: solo en este panel (ver DESIGN.md) */
 .catalogs-panel {
   --dealer-price: #0A4DA8;
   --dealer-pakar: #FFD400;

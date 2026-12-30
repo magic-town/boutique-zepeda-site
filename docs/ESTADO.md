@@ -25,7 +25,7 @@ MVP terminado y publicado en https://boutique-zepeda.vercel.app/. `node scripts/
 | Página | Estado |
 |---|---|
 | HOME | Completa |
-| Catálogos | 48 catálogos, todos con descarga. Panel con los colores de cada proveedor, **a prueba** |
+| Catálogos | 48 catálogos, todos con descarga. Panel con el color y el logo de cada proveedor |
 | Acerca de nosotros | Completa |
 | Servicios | Completa en lo básico; falta detalle (ver Pendientes) |
 | Contacto | Funciona, con envío **provisional** por FormSubmit, ya activo hacia `boutiquezepeda@gmail.com` |
@@ -76,7 +76,7 @@ Dentro, `<Proveedor>/cat_precios/<subcategoría>/`. La relación entre carpeta y
 | La imagen del Cine Palacio no lleva el nombre del dueño | Es una recreación con IA; solo se agrega si la familia lo autoriza |
 | Email del formulario: 60 caracteres, no los 20 de `INIT.md` | Con 20 quedan fuera correos reales; el de la tienda tiene 24 |
 | "Boys Kids" y "Girls Kids" de Cklass son dos tarjetas | Es el mismo catálogo de 184 páginas con distinta portada al inicio; cada cliente reconoce la suya |
-| El panel de Catálogos usa los colores y logos de cada proveedor | Excepción a prueba a `DESIGN.md` (2026-12-30), solo en ese panel. Falta decidir si se queda |
+| El panel de Catálogos usa los colores y logos de cada proveedor | Son la pieza central del servicio. Decisión del usuario (2026-12-30), solo en ese panel; los valores están en `DESIGN.md` |
 | Tipografías propias, sin Google Fonts | Con su servidor lento la página quedaba en blanco hasta 8 s |
 
 ## Tareas recurrentes
