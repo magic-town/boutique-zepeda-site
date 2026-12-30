@@ -32,6 +32,14 @@ La moda, el estilo y la clase son lo prioritario. Lo cultural acompaña y nunca 
 
 Los botones de redes usan los colores oficiales de cada red (WhatsApp `#25D366`, Facebook `#1877F2` y el degradado de Instagram).
 
+**Excepción a prueba (2026-12-30): colores de proveedor.** Los proveedores son la pieza central del servicio, así que el panel de Catálogos usa el color del logo de cada uno. Solo valen dentro de `.catalogs-panel`:
+
+| Token | Valor | Texto encima |
+|---|---|---|
+| `--dealer-price` | `#0A4DA8` | `--ivory` |
+| `--dealer-pakar` | `#FFD400` | `--teal-900` |
+| `--dealer-cklass` | `#B80F1E` | `--ivory` |
+
 ## Tipografía
 
 Alojada en `fuentes/` (WOFF2, caracteres latinos, licencia OFL incluida) y declarada con `@font-face` en `css/styles.css`. No se cargan tipografías de terceros: retrasaban la página.
@@ -51,13 +59,13 @@ Copiar el bloque HTML de `index.html` tal cual. Están marcados con comentarios.
 - **Redes** (`.social-rail`): 3 botones redondos en columna, `position: fixed`, pegados al borde derecho y centrados verticalmente.
 - **Footer** (`.site-footer`): **solo en HOME**.
 - **Botón** (`.btn`): dorado con texto petróleo, 14 px, mayúscula inicial, 44 px de alto como mínimo y esquinas de 6 px. `.is-disabled` ("Próximamente"): transparente, con borde punteado y texto atenuado.
-- **Panel** (`.catalogs-panel`, `.contact-panel`): recuadro `--teal-900` con borde dorado y grupos separados por filetes. Título del grupo en serif `--gold-soft`; enlaces de 44 px de alto.
+- **Panel** (`.contact-panel`): recuadro `--teal-900` con borde dorado y grupos separados por filetes. Título del grupo en serif `--gold-soft`; enlaces de 44 px de alto. El de Catálogos (`.catalogs-panel`) tiene su propio color; ver abajo.
 - **Área táctil**: 44 px en botones, enlaces de contacto y redes. En celular el círculo de las redes mide 38 px y su área se amplía con `::after`.
 
 ## Componentes de Catálogos
 
 - **Introducción**: título de página (`.page-title`, serif 600 en petróleo) con la línea dorada (`.page-title__rule`) y una línea en itálica.
-- **Panel de catálogos** (`.catalogs-panel`): un solo recuadro `--teal-900` con borde dorado y una columna por proveedor, separadas por filetes dorados tenues. Proveedor en serif `--gold-soft` (texto, no logo: el logo ya encabeza su sección); temporadas en Montserrat marfil, con filas de 44 px y el número de catálogos junto al nombre. Usa el subrayado animado del menú. En 860 px o menos, una columna; el número no se alinea a la derecha para que no lo tapen las redes.
+- **Panel de catálogos** (`.catalogs-panel`): un solo recuadro con borde dorado y una columna por proveedor. Arriba, el logo sobre una placa marfil que cierra con un filete dorado; abajo, las subcategorías en Montserrat sobre el color del proveedor (ver la excepción en Paleta), con filas de 44 px y el número de catálogos junto al nombre. Número, subrayado animado y foco usan el color de texto de su columna, porque el dorado no se distingue sobre el amarillo. En 860 px o menos, una columna; el número no se alinea a la derecha para que no lo tapen las redes. Los logos del panel son `CATALOGOS/public/*-panel.webp`: los del encabezado, sin margen transparente y al tamaño de uso.
 - **Grupo por proveedor** (`.catalog-group`): el título es el logo del proveedor (`CATALOGOS/public/*.webp`, 150 a 200 px de ancho, con `alt`), seguido de una línea dorada que se desvanece hacia la derecha.
 - **Subcategoría por temporada** (`.catalog-subgroup`): subtítulo serif en petróleo y su propia grilla. Sin temporada no hay subtítulo y va al inicio del grupo. La grilla es `auto-fill, minmax(230px, 1fr)`: 4 columnas en escritorio y 2 fijas en 600 px o menos.
 - **Tarjeta de catálogo** (`.catalog-card`): plana, con borde tenue y sin sombra; la portada es la protagonista. Recuadro 3:4 con `object-fit: contain` sobre un tono liso, para no recortar portadas de proporciones distintas. Debajo, la categoría (serif) y el botón; la temporada la dice el subtítulo. Al pasar el cursor solo cambia el borde.

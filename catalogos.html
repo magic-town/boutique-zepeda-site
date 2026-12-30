@@ -77,16 +77,16 @@
       <p class="catalogs-intro__lead">Usa el panel para explorar nuestra amplia gama de productos y marcas por temporada</p>
       <!-- Las temporadas y el número de catálogos los agrega renderCatalogs() -->
       <nav class="catalogs-panel" aria-label="Catálogos por proveedor y temporada">
-        <div class="catalogs-panel__group">
-          <p class="catalogs-panel__brand"><a class="catalogs-panel__link" id="panel-price-shoes" href="#price-shoes"><span class="catalogs-panel__label">Price Shoes</span></a></p>
+        <div class="catalogs-panel__group catalogs-panel__group--price-shoes">
+          <p class="catalogs-panel__brand"><a class="catalogs-panel__link" id="panel-price-shoes" href="#price-shoes"><img class="catalogs-panel__logo" src="/CATALOGOS/public/price_shoes-panel.webp" alt="Price Shoes" width="440" height="259" decoding="async"></a></p>
           <ul class="catalogs-panel__list" aria-labelledby="panel-price-shoes"></ul>
         </div>
-        <div class="catalogs-panel__group">
-          <p class="catalogs-panel__brand"><a class="catalogs-panel__link" id="panel-pakar" href="#pakar"><span class="catalogs-panel__label">Pakar</span></a></p>
+        <div class="catalogs-panel__group catalogs-panel__group--pakar">
+          <p class="catalogs-panel__brand"><a class="catalogs-panel__link" id="panel-pakar" href="#pakar"><img class="catalogs-panel__logo" src="/CATALOGOS/public/pakar-panel.webp" alt="Pakar" width="260" height="260" decoding="async"></a></p>
           <ul class="catalogs-panel__list" aria-labelledby="panel-pakar"></ul>
         </div>
-        <div class="catalogs-panel__group">
-          <p class="catalogs-panel__brand"><a class="catalogs-panel__link" id="panel-cklass" href="#cklass"><span class="catalogs-panel__label">Cklass</span></a></p>
+        <div class="catalogs-panel__group catalogs-panel__group--cklass">
+          <p class="catalogs-panel__brand"><a class="catalogs-panel__link" id="panel-cklass" href="#cklass"><img class="catalogs-panel__logo" src="/CATALOGOS/public/cklass-panel.webp" alt="Cklass" width="260" height="260" decoding="async"></a></p>
           <ul class="catalogs-panel__list" aria-labelledby="panel-cklass"></ul>
         </div>
       </nav>
@@ -96,15 +96,15 @@
     </section>
 
     <!-- Las tarjetas se generan desde /CATALOGOS/catalogos.json, agrupadas por temporada en el orden de data-temporadas -->
-    <section class="catalog-group container" id="price-shoes" data-proveedor="Price Shoes" data-temporadas="2026-2027|Otoño-Invierno 26-27|Importados" aria-labelledby="titulo-price-shoes">
+    <section class="catalog-group container" id="price-shoes" data-proveedor="Price Shoes" data-temporadas="2026-2027|Otoño-Invierno 26-27|Importados|Kids &amp; Escolar" aria-labelledby="titulo-price-shoes">
       <h2 class="catalog-group__title" id="titulo-price-shoes"><img class="catalog-group__logo catalog-group__logo--price-shoes" src="/CATALOGOS/public/price_shoes.webp" alt="Price Shoes" width="1024" height="1024" loading="lazy" decoding="async"></h2>
     </section>
 
-    <section class="catalog-group container" id="pakar" data-proveedor="Pakar" data-temporadas="Otoño-Invierno 26-27|Premium|2026-2027" aria-labelledby="titulo-pakar">
+    <section class="catalog-group container" id="pakar" data-proveedor="Pakar" data-temporadas="Otoño-Invierno 26-27|Premium|2026-2027|Infantil" aria-labelledby="titulo-pakar">
       <h2 class="catalog-group__title" id="titulo-pakar"><img class="catalog-group__logo catalog-group__logo--pakar" src="/CATALOGOS/public/pakar.webp" alt="Pakar" width="1024" height="1024" loading="lazy" decoding="async"></h2>
     </section>
 
-    <section class="catalog-group container" id="cklass" data-proveedor="Cklass" data-temporadas="Otoño-Invierno 26-27|Sportbrands" aria-labelledby="titulo-cklass">
+    <section class="catalog-group container" id="cklass" data-proveedor="Cklass" data-temporadas="Otoño-Invierno 26-27|Sportbrands|Boys, Girls, Escolar" aria-labelledby="titulo-cklass">
       <h2 class="catalog-group__title" id="titulo-cklass"><img class="catalog-group__logo catalog-group__logo--cklass" src="/CATALOGOS/public/cklass.webp" alt="Cklass" width="1024" height="1024" loading="lazy" decoding="async"></h2>
     </section>
   </main>

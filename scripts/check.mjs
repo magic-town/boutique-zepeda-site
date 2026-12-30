@@ -147,9 +147,9 @@ async function catalogChecks() {
 
   // Subcategorías por temporada, en el orden acordado
   const seasons = {
-    "Price Shoes": ["2026-2027", "Otoño-Invierno 26-27", "Importados"],
-    "Pakar": ["Otoño-Invierno 26-27", "Premium", "2026-2027"],
-    "Cklass": ["Otoño-Invierno 26-27", "Sportbrands"],
+    "Price Shoes": ["2026-2027", "Otoño-Invierno 26-27", "Importados", "Kids & Escolar"],
+    "Pakar": ["Otoño-Invierno 26-27", "Premium", "2026-2027", "Infantil"],
+    "Cklass": ["Otoño-Invierno 26-27", "Sportbrands", "Boys, Girls, Escolar"],
   };
   const inSeason = (p, s) => data.catalogos.filter((c) => c.proveedor === p && c.temporada === s);
   const expectedSubs = Object.entries(seasons).flatMap(([p, list]) => list.map((s) => [p, s, inSeason(p, s).length]).filter((x) => x[2]));
@@ -179,7 +179,7 @@ async function catalogChecks() {
   check("tarjetas visibles tras aparecer", hidden === 0, `ocultas=${hidden}`);
 
   // Panel: un enlace por temporada, con su número de catálogos y un destino real
-  const panel = await evaluate(`[...document.querySelectorAll(".catalogs-panel__group")].flatMap(g => [...g.querySelectorAll("li a")].map(a => [g.querySelector(".catalogs-panel__brand").textContent.trim(), a.querySelector(".catalogs-panel__label").textContent, parseInt(a.querySelector(".catalogs-panel__count").textContent, 10)]))`);
+  const panel = await evaluate(`[...document.querySelectorAll(".catalogs-panel__group")].flatMap(g => [...g.querySelectorAll("li a")].map(a => [g.querySelector(".catalogs-panel__logo").alt, a.querySelector(".catalogs-panel__label").textContent, parseInt(a.querySelector(".catalogs-panel__count").textContent, 10)]))`);
   check("panel: temporadas y números según el JSON", JSON.stringify(panel) === JSON.stringify(expectedSubs), JSON.stringify(panel));
   const targets = await evaluate(`[...document.querySelectorAll(".catalogs-panel a")].map(a => {
     const t = document.getElementById(a.hash.slice(1));

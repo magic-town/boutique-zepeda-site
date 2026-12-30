@@ -88,21 +88,14 @@
     {
       "proveedor": "Price Shoes",
       "categoria": "Escolar",
-      "temporada": "2026-2027",
+      "temporada": "Kids & Escolar",
       "portada": "/CATALOGOS/PORTADAS/Price_Shoes/escolar.webp",
       "pdf": "2026-2027/price-shoes-escolar.pdf"
     },
     {
       "proveedor": "Price Shoes",
-      "categoria": "Kids Todo en 1",
-      "temporada": "2026-2027",
-      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/kids-todo-en-1.webp",
-      "pdf": "2026-2027/price-shoes-kids-todo-en-1.pdf"
-    },
-    {
-      "proveedor": "Price Shoes",
       "categoria": "Mochilas",
-      "temporada": "2026-2027",
+      "temporada": "Kids & Escolar",
       "portada": "/CATALOGOS/PORTADAS/Price_Shoes/mochilas.webp",
       "pdf": "2026-2027/price-shoes-mochilas.pdf"
     },
@@ -158,14 +151,14 @@
     {
       "proveedor": "Price Shoes",
       "categoria": "Kids Ropa",
-      "temporada": "Otoño-Invierno 26-27",
+      "temporada": "Kids & Escolar",
       "portada": "/CATALOGOS/PORTADAS/Price_Shoes/kids-ropa.webp",
       "pdf": "oi-2026/price-shoes-kids-ropa.pdf"
     },
     {
       "proveedor": "Price Shoes",
       "categoria": "Kids Todo en 1",
-      "temporada": "Otoño-Invierno 26-27",
+      "temporada": "Kids & Escolar",
       "portada": "/CATALOGOS/PORTADAS/Price_Shoes/kids-todo-en-1-otono-invierno-26-27.webp",
       "pdf": "oi-2026/price-shoes-kids-todo-en-1.pdf"
     },
@@ -207,7 +200,7 @@
     {
       "proveedor": "Pakar",
       "categoria": "Junior",
-      "temporada": "Otoño-Invierno 26-27",
+      "temporada": "Infantil",
       "portada": "/CATALOGOS/PORTADAS/Pakar/junior.webp",
       "pdf": "oi-2026/pakar-junior.pdf"
     },
@@ -221,14 +214,14 @@
     {
       "proveedor": "Pakar",
       "categoria": "Niña",
-      "temporada": "Otoño-Invierno 26-27",
+      "temporada": "Infantil",
       "portada": "/CATALOGOS/PORTADAS/Pakar/nina.webp",
       "pdf": "oi-2026/pakar-nina.pdf"
     },
     {
       "proveedor": "Pakar",
       "categoria": "Niño",
-      "temporada": "Otoño-Invierno 26-27",
+      "temporada": "Infantil",
       "portada": "/CATALOGOS/PORTADAS/Pakar/nino.webp",
       "pdf": "oi-2026/pakar-nino.pdf"
     },
@@ -242,7 +235,7 @@
     {
       "proveedor": "Pakar",
       "categoria": "Kids",
-      "temporada": "Premium",
+      "temporada": "Infantil",
       "portada": "/CATALOGOS/PORTADAS/Pakar/kids.webp",
       "pdf": "oi-2026/pakar-kids.pdf"
     },
@@ -312,21 +305,21 @@
     {
       "proveedor": "Cklass",
       "categoria": "Girls Kids",
-      "temporada": "Otoño-Invierno 26-27",
+      "temporada": "Boys, Girls, Escolar",
       "portada": "/CATALOGOS/PORTADAS/Cklass/girls-kids.webp",
       "pdf": "oi-2026/cklass-girls-kids.pdf"
     },
     {
       "proveedor": "Cklass",
       "categoria": "Boys Kids",
-      "temporada": "Otoño-Invierno 26-27",
+      "temporada": "Boys, Girls, Escolar",
       "portada": "/CATALOGOS/PORTADAS/Cklass/boys-kids.webp",
       "pdf": "oi-2026/cklass-boys-kids.pdf"
     },
     {
       "proveedor": "Cklass",
       "categoria": "Escolar",
-      "temporada": "Otoño-Invierno 26-27",
+      "temporada": "Boys, Girls, Escolar",
       "portada": "/CATALOGOS/PORTADAS/Cklass/escolar.webp",
       "pdf": "oi-2026/cklass-escolar.pdf"
     },

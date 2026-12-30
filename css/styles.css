@@ -114,7 +114,7 @@ a { color: inherit; }
   outline-offset: 3px;
 }
 /* Sobre petróleo, el foco es dorado */
-:is(.site-header, .hero__band, .catalogs-panel, .contact-panel, .site-footer) :focus-visible { outline-color: var(--gold-soft); }
+:is(.site-header, .hero__band, .contact-panel, .site-footer) :focus-visible { outline-color: var(--gold-soft); }
 
 ::selection { background: var(--teal-700); color: var(--ivory); }
 
@@ -565,23 +565,58 @@ a { color: inherit; }
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
   margin-top: clamp(2rem, 4vw, 2.75rem);
-  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
-  background: var(--teal-900);
   border: 1px solid var(--gold);
   border-radius: var(--radius);
-  color: var(--ivory);
   text-align: left;
+}
+
+.contact-panel {
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+  background: var(--teal-900);
+  color: var(--ivory);
+}
+
+/* Colores de proveedor: excepción a prueba, solo en este panel (ver DESIGN.md) */
+.catalogs-panel {
+  --dealer-price: #0A4DA8;
+  --dealer-pakar: #FFD400;
+  --dealer-cklass: #B80F1E;
+  overflow: hidden;
 }
 
 .catalogs-panel[hidden],
 .catalogs-panel__group[hidden] { display: none; }
 
-.catalogs-panel__group { padding-inline: clamp(1.5rem, 3vw, 2.5rem); }
+.catalogs-panel__group {
+  --panel-pad: clamp(1.5rem, 3vw, 2.5rem);
+  padding: 0 var(--panel-pad) clamp(1.25rem, 2.5vw, 1.75rem);
+  color: var(--ivory);
+}
 
-.catalogs-panel__group + .catalogs-panel__group,
+.catalogs-panel__group--price-shoes { background: var(--dealer-price); }
+.catalogs-panel__group--pakar { background: var(--dealer-pakar); color: var(--teal-900); }
+.catalogs-panel__group--cklass { background: var(--dealer-cklass); }
+
+.catalogs-panel__group + .catalogs-panel__group { border-left: 1px solid var(--gold); }
 .contact-panel__group + .contact-panel__group { border-left: 1px solid rgba(201, 162, 75, .35); }
 
-.catalogs-panel__brand,
+/* Placa marfil: el logo no se pierde sobre su propio color */
+.catalogs-panel__brand {
+  margin: 0 calc(-1 * var(--panel-pad)) clamp(.9rem, 1.8vw, 1.25rem);
+  padding: 1rem var(--panel-pad);
+  background: var(--ivory);
+  border-bottom: 2px solid var(--gold);
+}
+
+.catalogs-panel__logo {
+  width: auto;
+  height: clamp(88px, 9vw, 112px);
+}
+
+/* Estos dos son esferas: el círculo quita la sombra que queda en las esquinas */
+.catalogs-panel__group--pakar .catalogs-panel__logo,
+.catalogs-panel__group--cklass .catalogs-panel__logo { border-radius: 50%; }
+
 .contact-panel__title {
   margin: 0 0 .5rem;
   color: var(--gold-soft);
@@ -610,9 +645,10 @@ a { color: inherit; }
   text-decoration: none;
 }
 
-.catalogs-panel__brand .catalogs-panel__link { font-size: inherit; line-height: inherit; }
+.catalogs-panel__list :focus-visible { outline-color: currentColor; }
+.catalogs-panel__brand :focus-visible { outline-color: var(--teal-900); }
 
-/* Mismo subrayado que el menú principal */
+/* Mismo subrayado que el menú principal, en el color de texto de la columna */
 .catalogs-panel__label {
   position: relative;
   padding-block: .2rem;
@@ -623,7 +659,7 @@ a { color: inherit; }
   position: absolute;
   inset: auto 0 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--gold), var(--monarch));
+  background: currentColor;
   border-radius: 2px;
   transform: scaleX(0);
   transform-origin: left;
@@ -634,7 +670,6 @@ a { color: inherit; }
 .catalogs-panel__link:focus-visible .catalogs-panel__label::after { transform: scaleX(1); }
 
 .catalogs-panel__count {
-  color: var(--gold-soft);
   font-size: .85rem;
   font-variant-numeric: tabular-nums;
 }
@@ -643,11 +678,9 @@ a { color: inherit; }
   .catalogs-panel {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-flow: row;
-    padding-block: .5rem;
   }
-  .catalogs-panel__group { padding-block: 1.1rem; }
   .catalogs-panel__group + .catalogs-panel__group {
-    border-top: 1px solid rgba(201, 162, 75, .35);
+    border-top: 1px solid var(--gold);
     border-left: 0;
   }
 }
