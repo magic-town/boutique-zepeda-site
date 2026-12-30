@@ -600,13 +600,15 @@ a { color: inherit; }
 .catalogs-panel__group + .catalogs-panel__group { border-left: 1px solid var(--gold); }
 .contact-panel__group + .contact-panel__group { border-left: 1px solid rgba(201, 162, 75, .35); }
 
-/* Placa marfil: el logo no se pierde sobre su propio color */
+/* Franja petróleo: une las columnas y los tres logos destacan sobre ella */
 .catalogs-panel__brand {
   margin: 0 calc(-1 * var(--panel-pad)) clamp(.9rem, 1.8vw, 1.25rem);
   padding: 1rem var(--panel-pad);
-  background: var(--ivory);
+  background: var(--teal-900);
   border-bottom: 2px solid var(--gold);
 }
+
+.catalogs-panel__brand .catalogs-panel__link { margin-inline: auto; }
 
 .catalogs-panel__logo {
   width: auto;
@@ -646,7 +648,7 @@ a { color: inherit; }
 }
 
 .catalogs-panel__list :focus-visible { outline-color: currentColor; }
-.catalogs-panel__brand :focus-visible { outline-color: var(--teal-900); }
+.catalogs-panel__brand :focus-visible { outline-color: var(--gold-soft); }
 
 /* Mismo subrayado que el menú principal, en el color de texto de la columna */
 .catalogs-panel__label {
