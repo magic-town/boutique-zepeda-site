@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Estado del repositorio
 
-Sitio web de **Boutique Zepeda** (tienda de ropa en Mineral de Angangueo, Michoacán). **Qué está hecho, qué falta y en qué orden: [`docs/ESTADO.md`](docs/ESTADO.md). Léelo primero y actualízalo al terminar cada iteración.**
+Sitio web de **Boutique Zepeda** (tienda de ropa en Mineral de Angangueo, Michoacán). **[`docs/ESTADO.md`](docs/ESTADO.md) es el fichero de monitoreo: fotografía actual, acuerdos vigentes, tareas recurrentes y pendientes. Léelo antes de cualquier cambio y actualízalo al terminar.** Los avances y pendientes van ahí, no en este archivo, y sin historial de arreglos concluidos.
 
 - Stack: **HTML/CSS/JS puro, sin build ni dependencias**. Las 5 páginas existen: `index.html` (HOME), `catalogos.html`, `acerca.html`, `servicios.html` y `contacto.html`.
 - Despliegue: **Vercel** (plan gratuito) en https://boutique-zepeda.vercel.app/, preset "Other" sin build; cada push a `main` se publica. `vercel.json` activa `cleanUrls` y `.vercelignore` excluye la documentación y `scripts/`.

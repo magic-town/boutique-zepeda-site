@@ -2,7 +2,7 @@
 
 Sitio estático (HTML, CSS y JS sin dependencias) de Boutique Zepeda, Mineral de Angangueo, Michoacán.
 
-- **Estado actual y próximos pasos:** [`docs/ESTADO.md`](docs/ESTADO.md)
+- **Monitoreo del proyecto (estado actual, acuerdos y pendientes):** [`docs/ESTADO.md`](docs/ESTADO.md)
 - Producto y páginas: [`PRODUCT.md`](PRODUCT.md)
 - Sistema de diseño: [`DESIGN.md`](DESIGN.md)
 - Especificación original: [`INIT.md`](INIT.md)
