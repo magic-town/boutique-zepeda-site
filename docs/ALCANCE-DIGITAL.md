@@ -1,6 +1,6 @@
 # Alcance digital
 
-Qué busca Boutique Zepeda en canales digitales, con qué lo hace y cómo sabe si funciona. Resume y ordena `docs/CAMPANAS.md`, que es el documento de ideas; las decisiones vigentes están aquí.
+Qué busca Boutique Zepeda en canales digitales, con qué lo hace y cómo sabe si funciona.
 
 ## Punto de partida (diciembre de 2026)
 
@@ -37,19 +37,13 @@ Qué busca Boutique Zepeda en canales digitales, con qué lo hace y cómo sabe s
 | Repositorio | Contenido |
 |---|---|
 | `boutique-zepeda-site` | El sitio y las páginas de campaña (`/reyes`). Cada push publica, así que aquí no se guardan videos de campaña ni herramientas |
-| `video-moda` | Fábrica de videos: plantillas, voz, sonidos, guiones y prompts |
+| `video-moda` | Fábrica de videos: tomas, voz, sonidos, guiones y prompts. Hoy produce Reyes 2027; está preparada para otras campañas y otros tipos de video comercial |
 | `books-label` | Precios y etiquetas de los catálogos |
 | `bz-catalogos` | PDF publicados |
 
-## Reglas para los videos
+## Videos
 
-1. **Mensaje:** amor y cariño que se demuestra con regalos. La prenda acompaña a la emoción.
-2. **Modelo principal:** genérica, adulta y ficticia.
-3. **Artistas de los distribuidores:** solo su foto oficial y sin alterar. No se animan con IA. Antes de usarlas se confirma el permiso con el distribuidor.
-4. **Niños del catálogo:** su foto original. Se mueven la cámara y el entorno, nunca su cara, cuerpo ni ropa.
-5. **Niños en escenas con IA:** ficticios y descritos solo con texto. No se suben fotos de niños reales.
-6. **La prenda es la que se entrega:** si la IA cambia el personaje, los colores o el bordado, ese clip no se usa.
-7. Precio breve, sin tablas ni formas de pago. Siempre cierra con la dirección del sitio.
+Las reglas de contenido, quién puede salir y cómo se pide un video o una campaña están en el repositorio `video-moda` (`CLAUDE.md` y `README.md`).
 
 ## Cómo se mide
 

@@ -316,9 +316,12 @@ async function reyesChecks() {
   const initial = await evaluate(`performance.getEntriesByType("resource").concat(performance.getEntriesByType("navigation")).reduce((n, r) => n + r.encodedBodySize, 0)`);
   check("primera carga menor a 1 MB en 390 px", initial > 0 && initial < 1048576, `${Math.round(initial / 1024)} KiB`);
   await scrollThrough();
-  const cards = await evaluate(`[...document.querySelectorAll(".catalog-card")].map(c => { const i = c.querySelector("img"), a = c.querySelector(".btn"), u = new URL(a.href); return {name: c.querySelector("h3").textContent, img: i.complete && i.naturalWidth > 0 && i.alt.length > 0, base: u.origin + u.pathname, target: a.target, text: u.searchParams.get("text"), price: c.querySelector(".product__price").textContent, ids: c.querySelector(".product__id").textContent.match(/\\d{7}/g)}; })`);
+  const cards = await evaluate(`[...document.querySelectorAll(".catalog-card")].map(c => { const i = c.querySelector("img"), a = c.querySelector(".btn"), u = new URL(a.href); return {name: c.querySelector("h3").textContent, img: i.complete && i.naturalWidth > 0 && i.alt.length > 0, base: u.origin + u.pathname, target: a.target, text: u.searchParams.get("text"), label: a.ariaLabel, sizes: c.querySelector(".product__sizes").textContent, price: c.querySelector(".product__price").textContent, ids: c.querySelector(".product__id").textContent.match(/\\d{7}/g)}; })`);
   check("12 productos con foto y alt", cards.length === 12 && cards.every((c) => c.img), JSON.stringify(cards.filter((c) => !c.img).map((c) => c.name)));
   check("cada botón abre WhatsApp con el ID y el precio de su tarjeta", cards.length > 0 && cards.every((c) => c.base === "https://wa.me/527151201476" && c.target === "_blank" && c.ids?.length && c.ids.every((i) => c.text.includes(i)) && c.text.includes(c.price)), JSON.stringify(cards.map((c) => c.text)));
+  // Decisión del usuario: "Tallas: 3/4, 5/6, 7/8", nunca un rango ni "años", tampoco en el mensaje
+  const sizes = cards.map((c) => c.sizes);
+  check("tallas una por una, sin rangos", sizes.every((t) => t === "Una pieza" || /^Tallas: [\w/]+(, [\w/]+)+$/.test(t)) && !cards.some((c) => /\baños\b|[\dHG] a [\dXG]/.test(c.text + c.label)), sizes.join(" | "));
   const all = cards.flatMap((c) => c.ids ?? []);
   check("sin ID repetidos", new Set(all).size === all.length, all.join(" "));
 

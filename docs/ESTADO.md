@@ -17,7 +17,7 @@ _Última actualización: 2026-12-30_
 | `DESIGN.md` | Dirección visual y componentes |
 | `README.md` | Cómo previsualizar, probar y desplegar |
 | `INIT.md` | Especificación original y textos literales |
-| `docs/ALCANCE-DIGITAL.md` | Objetivos digitales, canales, reglas de los videos y medición |
+| `docs/ALCANCE-DIGITAL.md` | Objetivos digitales, canales y medición |
 
 ## Fotografía actual
 
@@ -79,7 +79,8 @@ Dentro, `<Proveedor>/cat_precios/<subcategoría>/`. La relación entre carpeta y
 | Email del formulario: 60 caracteres, no los 20 de `INIT.md` | Con 20 quedan fuera correos reales; el de la tienda tiene 24 |
 | "Boys Kids" y "Girls Kids" de Cklass son dos tarjetas | Es el mismo catálogo de 184 páginas con distinta portada al inicio; cada cliente reconoce la suya |
 | El panel de Catálogos usa los colores y logos de cada proveedor | Son la pieza central del servicio. Decisión del usuario (2026-12-30), solo en ese panel; los valores están en `DESIGN.md` |
-| Los videos de campaña se hacen en `video-moda`, no aquí | Cada push publica el sitio y los videos pesan. Las reglas de quién sale en ellos están en `docs/ALCANCE-DIGITAL.md` |
+| Los videos de campaña se hacen en `video-moda`, no aquí | Cada push publica el sitio y los videos pesan. Las reglas y la forma de pedirlos están en `CLAUDE.md` y `README.md` de ese repositorio |
+| Las tallas se escriben una por una ("Tallas: 3/4, 5/6, 7/8"), nunca como rango ni con "años" | Decisión del usuario (2026-12-30), en `/reyes` y en los videos |
 | Los precios de `/reyes` son los finales para el cliente | Confirmado por el usuario (2026-12-30): el precio en azul del catálogo ya incluye el descuento |
 | Tipografías propias, sin Google Fonts | Con su servidor lento la página quedaba en blanco hasta 8 s |
 

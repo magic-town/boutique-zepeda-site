@@ -865,6 +865,7 @@ a { color: inherit; }
   font-size: .875rem;
   line-height: 1.4;
 }
+.product__sizes { text-wrap: balance; }
 .product__id { color: rgba(14, 58, 66, .75); }
 
 .product__price {
