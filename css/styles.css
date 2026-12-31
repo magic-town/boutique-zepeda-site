@@ -832,6 +832,55 @@ a { color: inherit; }
   .catalog-card__btn { padding-inline: .75rem; }
 }
 
+/* ---------- Reyes (página de campaña) ---------- */
+.deadline {
+  width: fit-content;
+  max-width: 34rem;
+  margin: 1.75rem auto 0;
+  padding: 1rem 1.5rem;
+  background: var(--teal-900);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  color: var(--ivory);
+  font-size: .9375rem;
+  text-align: center;
+  text-wrap: balance;
+}
+.deadline strong {
+  display: block;
+  color: var(--gold-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 3.4vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Foto de medio cuerpo: el corte se apoya en el borde del recuadro */
+.catalog-card__cover.product__cover--half { padding-bottom: 0; }
+.product__cover--half img { object-position: 50% 100%; }
+
+.product__sizes,
+.product__id {
+  margin: 0;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.product__id { color: rgba(14, 58, 66, .75); }
+
+.product__price {
+  margin: .25rem 0 .75rem;
+  color: var(--teal-700);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.reyes-more {
+  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(4rem, 9vw, 6rem);
+  text-align: center;
+}
+.reyes-more p { margin: 0 0 1rem; }
+
 /* ---------- Acerca de nosotros ---------- */
 .town {
   position: relative;

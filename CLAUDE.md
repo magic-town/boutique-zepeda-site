@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Sitio web de **Boutique Zepeda** (tienda de ropa en Mineral de Angangueo, Michoacán). **[`docs/ESTADO.md`](docs/ESTADO.md) es el fichero de monitoreo: fotografía actual, acuerdos vigentes, tareas recurrentes y pendientes. Léelo antes de cualquier cambio y actualízalo al terminar.** Los avances y pendientes van ahí, no en este archivo, y sin historial de arreglos concluidos.
 
-- Stack: **HTML/CSS/JS puro, sin build ni dependencias**. Las 5 páginas existen: `index.html` (HOME), `catalogos.html`, `acerca.html`, `servicios.html` y `contacto.html`.
+- Stack: **HTML/CSS/JS puro, sin build ni dependencias**. Las 5 páginas existen: `index.html` (HOME), `catalogos.html`, `acerca.html`, `servicios.html` y `contacto.html`. `reyes.html` es una página de campaña, temporal y fuera del menú.
 - Despliegue: **Vercel** (plan gratuito) en https://boutique-zepeda.vercel.app/, preset "Other" sin build; cada push a `main` se publica. `vercel.json` activa `cleanUrls` y `.vercelignore` excluye la documentación y `scripts/`.
 - **No crear una carpeta `public/`**: con el preset "Other", Vercel la toma como directorio de salida y dejaría de publicar el resto del sitio. Los recursos van en las carpetas por página (`HOME/`, `CATALOGOS/`…).
 - Metadatos para compartir (Open Graph y Twitter) en el `<head>` con URLs absolutas al dominio de Vercel. La imagen es `HOME/miniatura.jpg` (JPG, porque WhatsApp y Facebook no siempre aceptan WebP).
@@ -21,7 +21,7 @@ node scripts/check.mjs [-v]          # pruebas en Chrome sin ventana vía CDP de
 node scripts/check.mjs --reduced     # las mismas pruebas con prefers-reduced-motion
 ```
 
-`scripts/check.mjs` necesita Google Chrome y Node 22 o superior, con el servidor ya corriendo. Sin argumentos prueba las 5 páginas (el servidor de Python no aplica `cleanUrls`, así que localmente las páginas llevan `.html`); con una URL, solo esa. Cada página nueva agrega su función de pruebas y su entrada en `pages` y `suites`. Las pruebas de Contacto sustituyen `fetch`: nunca envían nada a FormSubmit.
+`scripts/check.mjs` necesita Google Chrome y Node 22 o superior, con el servidor ya corriendo. Sin argumentos prueba las 5 páginas y `/reyes` (el servidor de Python no aplica `cleanUrls`, así que localmente las páginas llevan `.html`); con una URL, solo esa. Cada página nueva agrega su función de pruebas y su entrada en `pages` y `suites`. Las pruebas de Contacto sustituyen `fetch`: nunca envían nada a FormSubmit.
 
 ## Flujo de trabajo acordado
 
@@ -65,6 +65,7 @@ Las carpetas de recursos corresponden a cada página:
 | `ABOUT_US/` | Acerca de nosotros | `encabezado.webp`, `tio.webp`, `simon.webp` y `palacio.webp` (galería de Angangueo), `cine_palacio.webp` (sección "Familia Zepeda - Cine Palacio y Centro Social") |
 | `fuentes/` | Todas | Montserrat, Cormorant Garamond (normal e itálica) y Great Vibes en WOFF2, con sus licencias OFL. No volver a enlazar Google Fonts |
 | `SERVICES/` | Servicios | `encabezado.webp` (hoy, la misma imagen que HOME), `ocampo.webp` y `san_jose.webp` (zona de entrega; la foto de Angangueo es `ABOUT_US/tio.webp`) |
+| `REYES/` | Reyes (campaña) | Fotos de producto con fondo transparente (540×720) y `miniatura.jpg` para compartir |
 
 Contacto no tiene imagen de encabezado: `--header-bg` es un degradado de la paleta.
 
@@ -72,12 +73,13 @@ Contacto no tiene imagen de encabezado: `--header-bg` es un degradado de la pale
 
 ## Restricciones transversales
 
-- **Imágenes en `.webp`**: toda imagen nueva se convierte a WebP, sin metadatos y al tamaño de uso (`cwebp -q 80 -resize … -metadata none`). Se comprueba el resultado y se elimina el original. Única excepción: `HOME/miniatura.jpg`, porque WhatsApp y Facebook no siempre aceptan WebP.
+- **Imágenes en `.webp`**: toda imagen nueva se convierte a WebP, sin metadatos y al tamaño de uso (`cwebp -q 80 -resize … -metadata none`). Se comprueba el resultado y se elimina el original. Única excepción: las miniaturas para compartir (`HOME/miniatura.jpg`, `REYES/miniatura.jpg`), porque WhatsApp y Facebook no siempre aceptan WebP.
 - **Botones de redes sociales en todas las páginas**: iconos redondos, en vertical, pegados a la barra de desplazamiento.
   - WhatsApp: `https://wa.me/527151201476` (lada de México: 52)
   - Facebook: https://www.facebook.com/boutiquezepeda17
   - Instagram: https://www.instagram.com/boutiquezepeda17/
 - **Pie de página solo en HOME** (ninguna otra página lo lleva). Datos: Nacional 14, col. Centro, Mineral de Angangueo, 61410 · WhatsApp 7151201476 · boutiquezepeda@gmail.com.
 - **Formulario de Contacto** con longitudes máximas: Nombre 38, email 60 (decisión del usuario; `INIT.md` dice 20), WhatsApp 12 (opcional), Comentarios 80, más la nota de privacidad de `INIT.md`.
+- **Videos de campaña fuera del repo**: se producen en `/home/gabriel/boutique-zepeda/video-moda`. Aquí solo va la página a la que llevan. Reglas y objetivos en `docs/ALCANCE-DIGITAL.md`.
 - **Catálogos PDF fuera del repo**: hay unos 40 catálogos por temporada, 2 temporadas al año, de 10 a 320 MiB cada uno. No hacer commit de los PDF (GitHub rechaza archivos de más de 100 MiB y Vercel no está pensado para servirlos). Se hospedan en GitHub Releases de un repositorio aparte (`magic-town/bz-catalogos`, público: nunca subir ahí originales ni listas de precios del proveedor), y cada portada enlaza a la descarga de su catálogo mediante `catalogos.json`.
 - Los textos fijos (slogans del hero, bienvenida, historia del Cine Palacio) están literales en `INIT.md`; usar esos textos sin reescribirlos, salvo donde `INIT.md` pide redactar (Angangueo, Servicios).

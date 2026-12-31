@@ -17,6 +17,7 @@ _Última actualización: 2026-12-30_
 | `DESIGN.md` | Dirección visual y componentes |
 | `README.md` | Cómo previsualizar, probar y desplegar |
 | `INIT.md` | Especificación original y textos literales |
+| `docs/ALCANCE-DIGITAL.md` | Objetivos digitales, canales, reglas de los videos y medición |
 
 ## Fotografía actual
 
@@ -29,6 +30,7 @@ MVP terminado y publicado en https://boutique-zepeda.vercel.app/. `node scripts/
 | Acerca de nosotros | Completa |
 | Servicios | Completa en lo básico; falta detalle (ver Pendientes) |
 | Contacto | Funciona, con envío **provisional** por FormSubmit, ya activo hacia `boutiquezepeda@gmail.com` |
+| Reyes (`/reyes`) | **Temporal**, fuera del menú: 12 productos de Ofertas Licencias que se piden por WhatsApp. El aviso de plazo cambia solo el 3 de enero de 2027 a las 12:00 |
 
 Catálogos publicados:
 
@@ -77,6 +79,8 @@ Dentro, `<Proveedor>/cat_precios/<subcategoría>/`. La relación entre carpeta y
 | Email del formulario: 60 caracteres, no los 20 de `INIT.md` | Con 20 quedan fuera correos reales; el de la tienda tiene 24 |
 | "Boys Kids" y "Girls Kids" de Cklass son dos tarjetas | Es el mismo catálogo de 184 páginas con distinta portada al inicio; cada cliente reconoce la suya |
 | El panel de Catálogos usa los colores y logos de cada proveedor | Son la pieza central del servicio. Decisión del usuario (2026-12-30), solo en ese panel; los valores están en `DESIGN.md` |
+| Los videos de campaña se hacen en `video-moda`, no aquí | Cada push publica el sitio y los videos pesan. Las reglas de quién sale en ellos están en `docs/ALCANCE-DIGITAL.md` |
+| Los precios de `/reyes` son los finales para el cliente | Confirmado por el usuario (2026-12-30): el precio en azul del catálogo ya incluye el descuento |
 | Tipografías propias, sin Google Fonts | Con su servidor lento la página quedaba en blanco hasta 8 s |
 
 ## Tareas recurrentes
@@ -103,9 +107,19 @@ Borrar sus tarjetas de `CATALOGOS/catalogos.json` y sus portadas. No se quitan s
 2. Agregar el enlace al menú de todas las páginas y los estilos en `css/styles.css`.
 3. Agregar la página y sus pruebas en `pages` y `suites` de `scripts/check.mjs`.
 
+### Cerrar una campaña
+
+1. Anotar visitas, mensajes y ventas en `docs/ALCANCE-DIGITAL.md`.
+2. Borrar la página (`reyes.html`), su carpeta (`REYES/`), su entrada en `pages` y `suites` de `scripts/check.mjs` y `reyesChecks()`. Los estilos `.deadline` y `.product__*` y el aviso `data-cierre` de `main.js` se conservan para la siguiente.
+3. Como el enlace ya circuló por WhatsApp, agregar en `vercel.json` una redirección temporal de `/reyes` a `/catalogos`.
+
 ## Pendientes
 
+**Con fecha:** cerrar la campaña de Reyes después del 6 de enero de 2027.
+
 En orden sugerido:
+
+0. **Medir visitas.** Activar Web Analytics en el panel de Vercel (gratis hasta 50,000 eventos al mes en el plan Hobby) y cargar su script desde `js/main.js` solo en producción, para que las pruebas locales no fallen con un 404. Falta la ruta del script que da el panel.
 
 1. **Endpoint seguro para el formulario.** Hoy el nombre, el correo y el WhatsApp de los clientes pasan por FormSubmit, un tercero gratuito sin contrato ni garantías. Opción prevista: una función de Vercel (`api/`) con un servicio de correo, que incluya:
    - validación y límites en el servidor (los `maxlength` del navegador se pueden saltar);

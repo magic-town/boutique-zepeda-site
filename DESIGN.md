@@ -70,6 +70,13 @@ Copiar el bloque HTML de `index.html` tal cual. Están marcados con comentarios.
 - **Subcategoría por temporada** (`.catalog-subgroup`): subtítulo serif en petróleo y su propia grilla. Sin temporada no hay subtítulo y va al inicio del grupo. La grilla es `auto-fill, minmax(230px, 1fr)`: 4 columnas en escritorio y 2 fijas en 600 px o menos.
 - **Tarjeta de catálogo** (`.catalog-card`): plana, con borde tenue y sin sombra; la portada es la protagonista. Recuadro 3:4 con `object-fit: contain` sobre un tono liso, para no recortar portadas de proporciones distintas. Debajo, la categoría (serif) y el botón; la temporada la dice el subtítulo. Al pasar el cursor solo cambia el borde.
 
+## Componentes de Reyes (campaña)
+
+Página temporal `/reyes`, fuera del menú: reutiliza la introducción, el título de sección, la grilla y la tarjeta de Catálogos.
+
+- **Aviso de plazo** (`.deadline`): recuadro `--teal-900` con filete dorado, centrado bajo la introducción. La fecha va en serif `--gold-soft` y la condición en Montserrat. Al vencer `data-cierre`, `main.js` cambia el texto por el de `data-cerrado`.
+- **Tarjeta de producto** (`.catalog-card` con `.product__*`): foto recortada sobre el tono liso, nombre en serif, tallas en Montserrat de 14 px, precio en Montserrat 600 petróleo y el botón "Lo quiero", que abre WhatsApp con el producto y su ID ya escritos. El ID va al final, atenuado, para que el cliente lo pueda citar. Las fotos de medio cuerpo llevan `.product__cover--half`: el corte se apoya en el borde inferior.
+
 ## Componentes de HOME
 
 - **Hero** (`.hero`): video de orilla a orilla y, debajo, una franja `--teal-900` con el slogan dinámico y el botón "Ver catálogos". Todo cabe en la primera pantalla.

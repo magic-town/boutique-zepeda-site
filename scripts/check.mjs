@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 const arg = process.argv.slice(2).find((a) => !a.startsWith("-"));
 const origin = "http://127.0.0.1:8000";
 // El servidor local de Python no aplica cleanUrls: las páginas se piden con .html
-const pages = arg ? [arg] : ["/", "/catalogos.html", "/acerca.html", "/servicios.html", "/contacto.html"].map((p) => origin + p);
+const pages = arg ? [arg] : ["/", "/catalogos.html", "/acerca.html", "/servicios.html", "/contacto.html", "/reyes.html"].map((p) => origin + p);
 const reduced = process.argv.includes("--reduced");
 const profile = mkdtempSync(join(tmpdir(), "bz-check-"));
 const port = 9300 + Math.floor(Math.random() * 500);
@@ -310,14 +310,37 @@ async function contactChecks() {
   check("envía los datos al endpoint", last.url === target[2] && last.data.nombre === "Prueba" && last.data.email === "prueba@example.com" && last.data.comentarios === "Hola" && last.data._honey === "", JSON.stringify(last));
 }
 
+// ================= Reyes (campaña) =================
+async function reyesChecks() {
+  await load(390, 844);
+  const initial = await evaluate(`performance.getEntriesByType("resource").concat(performance.getEntriesByType("navigation")).reduce((n, r) => n + r.encodedBodySize, 0)`);
+  check("primera carga menor a 1 MB en 390 px", initial > 0 && initial < 1048576, `${Math.round(initial / 1024)} KiB`);
+  await scrollThrough();
+  const cards = await evaluate(`[...document.querySelectorAll(".catalog-card")].map(c => { const i = c.querySelector("img"), a = c.querySelector(".btn"), u = new URL(a.href); return {name: c.querySelector("h3").textContent, img: i.complete && i.naturalWidth > 0 && i.alt.length > 0, base: u.origin + u.pathname, target: a.target, text: u.searchParams.get("text"), price: c.querySelector(".product__price").textContent, ids: c.querySelector(".product__id").textContent.match(/\\d{7}/g)}; })`);
+  check("12 productos con foto y alt", cards.length === 12 && cards.every((c) => c.img), JSON.stringify(cards.filter((c) => !c.img).map((c) => c.name)));
+  check("cada botón abre WhatsApp con el ID y el precio de su tarjeta", cards.length > 0 && cards.every((c) => c.base === "https://wa.me/527151201476" && c.target === "_blank" && c.ids?.length && c.ids.every((i) => c.text.includes(i)) && c.text.includes(c.price)), JSON.stringify(cards.map((c) => c.text)));
+  const all = cards.flatMap((c) => c.ids ?? []);
+  check("sin ID repetidos", new Set(all).size === all.length, all.join(" "));
+
+  // El aviso depende de la fecha: se prueba con el reloj antes y después del cierre
+  for (const [name, now, expected] of [["antes", "2027-01-03T11:59:00-06:00", "Pide antes del domingo 3 de enero"], ["después", "2027-01-03T12:00:00-06:00", "ya terminó"]]) {
+    const stub = await send("Page.addScriptToEvaluateOnNewDocument", { source: `Date.now = () => ${Date.parse(now)}` });
+    await load(390, 844);
+    const text = await evaluate(`document.querySelector(".deadline").textContent`);
+    check(`aviso de plazo ${name} del cierre`, text.includes(expected), text);
+    await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: stub.result.identifier });
+  }
+}
+
 // ================= Comunes a todas las páginas =================
+// label null: página de campaña, fuera del menú
 async function commonChecks(label) {
   await load(1440);
   const fonts = await evaluate(`Promise.all(["400 16px Montserrat", "600 16px 'Cormorant Garamond'", "italic 500 16px 'Cormorant Garamond'", "16px 'Great Vibes'"].map(f => document.fonts.load(f).then(l => l.length === 1 && l[0].status === "loaded")))`);
   check("tipografías propias cargadas", fonts.every(Boolean), JSON.stringify(fonts));
   check("sin recursos de terceros", external.size === 0, [...external].join(", "));
   const active = await evaluate(`[...document.querySelectorAll(".site-nav__link[aria-current=page]")].map(a => a.textContent)`);
-  check(`enlace activo = ${label}`, active.length === 1 && active[0] === label, JSON.stringify(active));
+  check(label ? `enlace activo = ${label}` : "fuera del menú: sin enlace activo", label ? active.length === 1 && active[0] === label : active.length === 0, JSON.stringify(active));
 
   const footer = await evaluate(`document.querySelectorAll("footer").length`);
   check(label === "HOME" ? "con pie de página" : "sin pie de página", footer === (label === "HOME" ? 1 : 0), `footer=${footer}`);
@@ -375,6 +398,7 @@ const suites = {
   "/acerca": ["Acerca de nosotros", aboutChecks],
   "/servicios": ["Servicios", servicesChecks],
   "/contacto": ["Contacto", contactChecks],
+  "/reyes": [null, reyesChecks],
 };
 
 for (url of pages) {

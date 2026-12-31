@@ -372,6 +372,11 @@
   }
   setupContactForm();
 
+  /* ---- Aviso de plazo: al vencer data-cierre muestra el texto de data-cerrado ---- */
+  document.querySelectorAll("[data-cierre]").forEach(function (el) {
+    if (Date.now() >= Date.parse(el.dataset.cierre)) el.textContent = el.dataset.cerrado;
+  });
+
   /* ---- Reaccionar si cambia la preferencia de movimiento ---- */
   var onMotionChange = function () {
     applyVideoMotion();
