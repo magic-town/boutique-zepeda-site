@@ -25,7 +25,7 @@ MVP terminado y publicado en https://boutique-zepeda.vercel.app/. `node scripts/
 | Página | Estado |
 |---|---|
 | HOME | Completa |
-| Catálogos | 48 catálogos, todos con descarga. Panel con el color y el logo de cada proveedor |
+| Catálogos | 49 catálogos, todos con descarga. Panel con el color y el logo de cada proveedor |
 | Acerca de nosotros | Completa |
 | Servicios | Completa en lo básico; falta detalle (ver Pendientes) |
 | Contacto | Funciona, con envío **provisional** por FormSubmit, ya activo hacia `boutiquezepeda@gmail.com` |
@@ -34,7 +34,7 @@ Catálogos publicados:
 
 | Proveedor | Subcategorías |
 |---|---|
-| Price Shoes (23) | 2026-2027 (3), Otoño-Invierno 26-27 (14), Importados (2), Kids & Escolar (4) |
+| Price Shoes (24) | 2026-2027 (3), Otoño-Invierno 26-27 (15), Importados (2), Kids & Escolar (4) |
 | Pakar (12) | Otoño-Invierno 26-27 (4), Premium (3), 2026-2027 (1), Infantil (4) |
 | Cklass (13) | Otoño-Invierno 26-27 (8), Sportbrands (2), Boys, Girls, Escolar (3) |
 

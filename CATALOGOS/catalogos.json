@@ -73,10 +73,10 @@
     },
     {
       "proveedor": "Price Shoes",
-      "categoria": "Licencias",
+      "categoria": "Ofertas Licencias",
       "temporada": "Otoño-Invierno 26-27",
-      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/licencias.webp",
-      "pdf": "oi-2026/price-shoes-licencias.pdf"
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/ofertas-licencias.webp",
+      "pdf": "oi-2026/price-shoes-ofertas-licencias.pdf"
     },
     {
       "proveedor": "Price Shoes",
@@ -336,6 +336,13 @@
       "temporada": "Sportbrands",
       "portada": "/CATALOGOS/PORTADAS/Cklass/sportbrands-caballero-y-dama.webp",
       "pdf": "oi-2026/cklass-caballero-y-dama.pdf"
+    },
+    {
+      "proveedor": "Price Shoes",
+      "categoria": "Licencias",
+      "temporada": "Otoño-Invierno 26-27",
+      "portada": "/CATALOGOS/PORTADAS/Price_Shoes/licencias.webp",
+      "pdf": "oi-2026/price-shoes-licencias.pdf"
     }
   ]
 }
