@@ -81,7 +81,7 @@ Dentro, `<Proveedor>/cat_precios/<subcategoría>/`. La relación entre carpeta y
 | El panel de Catálogos usa los colores y logos de cada proveedor | Son la pieza central del servicio. Decisión del usuario (2026-12-30), solo en ese panel; los valores están en `DESIGN.md` |
 | Los videos de campaña se hacen en `video-moda`, no aquí | Cada push publica el sitio y los videos pesan. Las reglas y la forma de pedirlos están en `CLAUDE.md` y `README.md` de ese repositorio |
 | Las tallas se escriben una por una ("Tallas: 3/4, 5/6, 7/8"), nunca como rango ni con "años" | Decisión del usuario (2026-12-30), en `/reyes` y en los videos |
-| Los precios de `/reyes` son los finales para el cliente | Confirmado por el usuario (2026-12-30): el precio en azul del catálogo ya incluye el descuento |
+| Los precios de `/reyes` son los finales para el cliente | Confirmado por el usuario (2026-12-30): el precio en azul del catálogo ya incluye el descuento. Desde el 2026-12-31, 7 prendas llevan un precio menor, indicado por el usuario; las cifras están en `campanas/reyes-2027/campana.json` de `video-moda` |
 | Tipografías propias, sin Google Fonts | Con su servidor lento la página quedaba en blanco hasta 8 s |
 
 ## Tareas recurrentes
