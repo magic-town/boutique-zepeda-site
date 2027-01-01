@@ -261,7 +261,7 @@
       if (panel) panel.hidden = true;
       var notice = el("p", "catalogs-notice", "No pudimos cargar los catálogos. Pídelos por ");
       var link = el("a", "", "WhatsApp");
-      link.href = "https://wa.me/527151201476";
+      link.href = "https://wa.me/527152535823";
       link.target = "_blank";
       link.rel = "noopener";
       notice.appendChild(link);
@@ -357,7 +357,7 @@
           // Se conserva lo escrito para reintentar
           show("No pudimos enviar tus comentarios. Inténtalo de nuevo o escríbenos por ", "is-error");
           var link = document.createElement("a");
-          link.href = "https://wa.me/527151201476";
+          link.href = "https://wa.me/527152535823";
           link.target = "_blank";
           link.rel = "noopener";
           link.textContent = "WhatsApp";

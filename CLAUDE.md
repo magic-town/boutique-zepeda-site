@@ -75,10 +75,10 @@ Contacto no tiene imagen de encabezado: `--header-bg` es un degradado de la pale
 
 - **Imágenes en `.webp`**: toda imagen nueva se convierte a WebP, sin metadatos y al tamaño de uso (`cwebp -q 80 -resize … -metadata none`). Se comprueba el resultado y se elimina el original. Única excepción: las miniaturas para compartir (`HOME/miniatura.jpg`, `REYES/miniatura.jpg`), porque WhatsApp y Facebook no siempre aceptan WebP.
 - **Botones de redes sociales en todas las páginas**: iconos redondos, en vertical, pegados a la barra de desplazamiento.
-  - WhatsApp: `https://wa.me/527151201476` (lada de México: 52)
+  - WhatsApp: `https://wa.me/527152535823` (lada de México: 52; `INIT.md` conserva el número anterior)
   - Facebook: https://www.facebook.com/boutiquezepeda17
   - Instagram: https://www.instagram.com/boutiquezepeda17/
-- **Pie de página solo en HOME** (ninguna otra página lo lleva). Datos: Nacional 14, col. Centro, Mineral de Angangueo, 61410 · WhatsApp 7151201476 · boutiquezepeda@gmail.com.
+- **Pie de página solo en HOME** (ninguna otra página lo lleva). Datos: Nacional 14, col. Centro, Mineral de Angangueo, 61410 · WhatsApp 7152535823 · boutiquezepeda@gmail.com.
 - **Formulario de Contacto** con longitudes máximas: Nombre 38, email 60 (decisión del usuario; `INIT.md` dice 20), WhatsApp 12 (opcional), Comentarios 80, más la nota de privacidad de `INIT.md`.
 - **Videos de campaña fuera del repo**: se producen en `/home/gabriel/boutique-zepeda/video-moda`. Aquí solo va la página a la que llevan. Las reglas de los videos están en el `CLAUDE.md` de ese repositorio; los objetivos, en `docs/ALCANCE-DIGITAL.md`.
 - **Catálogos PDF fuera del repo**: hay unos 40 catálogos por temporada, 2 temporadas al año, de 10 a 320 MiB cada uno. No hacer commit de los PDF (GitHub rechaza archivos de más de 100 MiB y Vercel no está pensado para servirlos). Se hospedan en GitHub Releases de un repositorio aparte (`magic-town/bz-catalogos`, público: nunca subir ahí originales ni listas de precios del proveedor), y cada portada enlaza a la descarga de su catálogo mediante `catalogos.json`.

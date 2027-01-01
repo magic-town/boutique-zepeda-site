@@ -28,7 +28,7 @@ Clientas y clientes de Angangueo y la región, además de visitantes que llegan 
 ## Datos de la tienda
 
 - Domicilio: Nacional 14, col. Centro. Mineral de Angangueo, 61410.
-- WhatsApp: 715 120 1476 (`https://wa.me/527151201476`)
+- WhatsApp: 715 253 5823 (`https://wa.me/527152535823`)
 - Email: boutiquezepeda@gmail.com
 - Facebook: https://www.facebook.com/boutiquezepeda17
 - Instagram: https://www.instagram.com/boutiquezepeda17/

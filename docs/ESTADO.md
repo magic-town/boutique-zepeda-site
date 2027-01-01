@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-12-30_
+_Última actualización: 2026-12-31_
 
 **Para qué sirve este archivo.** Es el fichero de monitoreo del proyecto: la fotografía de cómo está hoy el sitio, los acuerdos vigentes y lo que falta. Se consulta antes de cualquier cambio y se actualiza al terminarlo.
 

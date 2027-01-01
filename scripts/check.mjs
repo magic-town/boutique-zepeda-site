@@ -261,7 +261,7 @@ async function servicesChecks() {
   const places = await evaluate(`[...document.querySelectorAll(".delivery__places li")].map(li => { const i = li.querySelector("img"); return [li.querySelector("p").textContent.trim(), i.complete && i.naturalWidth > 0 && i.alt.length > 0]; })`);
   check("zona de entrega: 3 municipios con foto", JSON.stringify(places) === JSON.stringify(["San José del Rincón Estado de México", "Ocampo Michoacán", "Angangueo Michoacán"].map((t) => [t, true])), JSON.stringify(places));
   const cta = await evaluate(`document.querySelector(".services__note .btn").href`);
-  check("botón a WhatsApp", cta === "https://wa.me/527151201476", cta);
+  check("botón a WhatsApp", cta === "https://wa.me/527152535823", cta);
 }
 
 // ================= Contacto =================
@@ -291,7 +291,7 @@ async function contactChecks() {
     await reply(body, status);
     await submit();
     s = await state();
-    check(`${name}: avisa, ofrece WhatsApp y conserva lo escrito`, s.cls.includes("is-error") && s.link === "https://wa.me/527151201476" && s.nombre === "Prueba" && s.btn === "Enviar" && !s.disabled, JSON.stringify(s));
+    check(`${name}: avisa, ofrece WhatsApp y conserva lo escrito`, s.cls.includes("is-error") && s.link === "https://wa.me/527152535823" && s.nombre === "Prueba" && s.btn === "Enviar" && !s.disabled, JSON.stringify(s));
   }
   await evaluate(`window.__reply = () => Promise.reject(new TypeError("sin red")); 0`);
   await submit();
@@ -318,7 +318,7 @@ async function reyesChecks() {
   await scrollThrough();
   const cards = await evaluate(`[...document.querySelectorAll(".catalog-card")].map(c => { const i = c.querySelector("img"), a = c.querySelector(".btn"), u = new URL(a.href); return {name: c.querySelector("h3").textContent, img: i.complete && i.naturalWidth > 0 && i.alt.length > 0, base: u.origin + u.pathname, target: a.target, text: u.searchParams.get("text"), label: a.ariaLabel, sizes: c.querySelector(".product__sizes").textContent, price: c.querySelector(".product__price").textContent, ids: c.querySelector(".product__id").textContent.match(/\\d{7}/g)}; })`);
   check("12 productos con foto y alt", cards.length === 12 && cards.every((c) => c.img), JSON.stringify(cards.filter((c) => !c.img).map((c) => c.name)));
-  check("cada botón abre WhatsApp con el ID y el precio de su tarjeta", cards.length > 0 && cards.every((c) => c.base === "https://wa.me/527151201476" && c.target === "_blank" && c.ids?.length && c.ids.every((i) => c.text.includes(i)) && c.text.includes(c.price)), JSON.stringify(cards.map((c) => c.text)));
+  check("cada botón abre WhatsApp con el ID y el precio de su tarjeta", cards.length > 0 && cards.every((c) => c.base === "https://wa.me/527152535823" && c.target === "_blank" && c.ids?.length && c.ids.every((i) => c.text.includes(i)) && c.text.includes(c.price)), JSON.stringify(cards.map((c) => c.text)));
   // Decisión del usuario: "Tallas: 3/4, 5/6, 7/8", nunca un rango ni "años", tampoco en el mensaje
   const sizes = cards.map((c) => c.sizes);
   check("tallas una por una, sin rangos", sizes.every((t) => t === "Una pieza" || /^Tallas: [\w/]+(, [\w/]+)+$/.test(t)) && !cards.some((c) => /\baños\b|[\dHG] a [\dXG]/.test(c.text + c.label)), sizes.join(" | "));
@@ -350,7 +350,7 @@ async function commonChecks(label) {
 
   const social = await evaluate(`[...document.querySelectorAll(".social-rail a")].map(a => [a.getAttribute("aria-label"), a.href, a.target, a.rel])`);
   const expected = [
-    ["WhatsApp", "https://wa.me/527151201476"],
+    ["WhatsApp", "https://wa.me/527152535823"],
     ["Facebook", "https://www.facebook.com/boutiquezepeda17"],
     ["Instagram", "https://www.instagram.com/boutiquezepeda17/"],
   ];
