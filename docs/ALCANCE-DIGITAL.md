@@ -37,13 +37,13 @@ Qué busca Boutique Zepeda en canales digitales, con qué lo hace y cómo sabe s
 | Repositorio | Contenido |
 |---|---|
 | `boutique-zepeda-site` | El sitio y las páginas de campaña (`/reyes`). Cada push publica, así que aquí no se guardan videos de campaña ni herramientas |
-| `video-moda` | Fábrica de videos: tomas, voz, sonidos, guiones y prompts. Hoy produce Reyes 2027; está preparada para otras campañas y otros tipos de video comercial |
+| `marketing-motion` | Fábrica de videos: tomas, voz, sonidos, guiones y prompts. Hoy produce Reyes 2027; está preparada para otras campañas y otros tipos de video comercial |
 | `books-label` | Precios y etiquetas de los catálogos |
 | `bz-catalogos` | PDF publicados |
 
 ## Videos
 
-Las reglas de contenido, quién puede salir y cómo se pide un video o una campaña están en el repositorio `video-moda` (`CLAUDE.md` y `README.md`).
+Las reglas de contenido, quién puede salir y cómo se pide un video o una campaña están en el repositorio `marketing-motion` (`CLAUDE.md` y `README.md`).
 
 ## Cómo se mide
 
