@@ -27,7 +27,7 @@ Qué busca Boutique Zepeda en canales digitales, con qué lo hace y cómo sabe s
 
 | Canal | Uso | Estado |
 |---|---|---|
-| Estados de WhatsApp | Videos cortos con enlace al sitio | Activo: campaña de Reyes |
+| Estados de WhatsApp | Videos cortos con enlace al sitio | Activo. Reyes 2027 es una campaña prueba (simulación) |
 | Sitio web | Destino de todos los enlaces | Activo |
 | Facebook e Instagram | Reutilizar los mismos videos como reels | Siguiente paso |
 | Páginas locales de Facebook | Ofrecerles un video de la boutique | Siguiente paso |
@@ -37,7 +37,7 @@ Qué busca Boutique Zepeda en canales digitales, con qué lo hace y cómo sabe s
 | Repositorio | Contenido |
 |---|---|
 | `boutique-zepeda-site` | El sitio y las páginas de campaña (`/reyes`). Cada push publica, así que aquí no se guardan videos de campaña ni herramientas |
-| `marketing-motion` | Fábrica de videos: tomas, voz, sonidos, guiones y prompts. Hoy produce Reyes 2027; está preparada para otras campañas y otros tipos de video comercial |
+| `marketing-motion` | Fábrica de videos: tomas, voz, sonidos, guiones y prompts. Reyes 2027 es una simulación que sirve de plantilla; está preparada para otras campañas y otros tipos de video comercial |
 | `books-label` | Precios y etiquetas de los catálogos |
 | `bz-catalogos` | PDF publicados |
 
@@ -55,4 +55,4 @@ Se anotan al cierre de cada campaña:
 
 | Campaña | Visitas | Mensajes con ID | Ventas |
 |---|---|---|---|
-| Reyes 2027 (31 dic al 3 ene) | | | |
+| Reyes 2027 (simulación, 31 dic al 3 ene) | | | |

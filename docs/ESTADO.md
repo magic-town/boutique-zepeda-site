@@ -30,7 +30,7 @@ MVP terminado y publicado en https://boutique-zepeda.vercel.app/. `node scripts/
 | Acerca de nosotros | Completa |
 | Servicios | Completa en lo básico; falta detalle (ver Pendientes) |
 | Contacto | Funciona, con envío **provisional** por FormSubmit, ya activo hacia `boutiquezepeda@gmail.com` |
-| Reyes (`/reyes`) | **Temporal**, fuera del menú: 12 productos de Ofertas Licencias que se piden por WhatsApp. El aviso de plazo cambia solo el 3 de enero de 2027 a las 12:00 |
+| Reyes (`/reyes`) | **Campaña prueba (simulación)**, temporal y fuera del menú: 12 productos de Ofertas Licencias que se piden por WhatsApp. El aviso de plazo cambia solo el 3 de enero de 2027 a las 12:00 |
 
 Catálogos publicados:
 

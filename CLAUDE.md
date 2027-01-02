@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Sitio web de **Boutique Zepeda** (tienda de ropa en Mineral de Angangueo, Michoacán). **[`docs/ESTADO.md`](docs/ESTADO.md) es el fichero de monitoreo: fotografía actual, acuerdos vigentes, tareas recurrentes y pendientes. Léelo antes de cualquier cambio y actualízalo al terminar.** Los avances y pendientes van ahí, no en este archivo, y sin historial de arreglos concluidos.
 
-- Stack: **HTML/CSS/JS puro, sin build ni dependencias**. Las 5 páginas existen: `index.html` (HOME), `catalogos.html`, `acerca.html`, `servicios.html` y `contacto.html`. `reyes.html` es una página de campaña, temporal y fuera del menú.
+- Stack: **HTML/CSS/JS puro, sin build ni dependencias**. Las 5 páginas existen: `index.html` (HOME), `catalogos.html`, `acerca.html`, `servicios.html` y `contacto.html`. `reyes.html` es la página de la campaña prueba Reyes 2027 (una simulación), temporal y fuera del menú.
 - Despliegue: **Vercel** (plan gratuito) en https://boutique-zepeda.vercel.app/, preset "Other" sin build; cada push a `main` se publica. `vercel.json` activa `cleanUrls` y `.vercelignore` excluye la documentación y `scripts/`.
 - **No crear una carpeta `public/`**: con el preset "Other", Vercel la toma como directorio de salida y dejaría de publicar el resto del sitio. Los recursos van en las carpetas por página (`HOME/`, `CATALOGOS/`…).
 - Metadatos para compartir (Open Graph y Twitter) en el `<head>` con URLs absolutas al dominio de Vercel. La imagen es `HOME/miniatura.jpg` (JPG, porque WhatsApp y Facebook no siempre aceptan WebP).
